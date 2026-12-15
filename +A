@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI SAFEGUARD</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+    line-height:1.6;
+}
+
+header{
+    background:linear-gradient(135deg,#0a2540,#1e88e5);
+    text-align:center;
+    padding:80px 20px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+header p{
+    max-width:700px;
+    margin:auto;
+    font-size:1.2rem;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 28px;
+    background:#00d4ff;
+    color:#000;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:white;
+}
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+h2{
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#161b22;
+    padding:25px;
+    border-radius:10px;
+}
+
+.card h3{
+    color:#00d4ff;
+    margin-bottom:10px;
+}
+
+.demo-box{
+    background:#161b22;
+    padding:30px;
+    border-radius:10px;
+}
+
+textarea{
+    width:100%;
+    height:150px;
+    background:#0d1117;
+    color:white;
+    border:1px solid #444;
+    border-radius:8px;
+    padding:15px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 24px;
+    background:#00d4ff;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:white;
+}
+
+.result{
+    margin-top:20px;
+    padding:20px;
+    background:#0d1117;
+    border-radius:8px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#161b22;
+}
+
+.version{
+    color:#00d4ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI SAFEGUARD</h1>
+    <p>
+        Intelligent Defence. Responsible AI.
+        A defensive artificial intelligence concept focused on identifying risk,
+        promoting cyber resilience, and supporting trustworthy AI systems.
+    </p>
+
+    <a href="#demo" class="btn">Launch Demo</a>
+</header>
+
+<section>
+    <h2>What Is AI SAFEGUARD?</h2>
+
+    <p style="text-align:center;max-width:800px;margin:auto;">
+        AI SAFEGUARD is an experimental defensive AI platform designed to analyse
+        content, identify potential risks, and provide transparent recommendations.
+        The goal is simple: use AI to protect people rather than exploit them.
+    </p>
+</section>
+
+<section>
+    <h2>Core Features</h2>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>Threat Detection</h3>
+            <p>Identify suspicious language and risky patterns.</p>
+        </div>
+
+        <div class="card">
+            <h3>Risk Analysis</h3>
+            <p>Generate a simple risk score and assessment.</p>
+        </div>
+
+        <div class="card">
+            <h3>Behaviour Monitoring</h3>
+            <p>Highlight potential warning indicators.</p>
+        </div>
+
+        <div class="card">
+            <h3>Security Guidance</h3>
+            <p>Provide recommendations based on analysis.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="demo">
+
+    <h2>AI SAFEGUARD Demo</h2>
+
+    <div class="demo-box">
+
+        <p>Enter text for analysis:</p>
+
+        <textarea id="inputText"
+        placeholder="Paste or type content here..."></textarea>
+
+        <button onclick="analyseText()">Analyse</button>
+
+        <div class="result" id="result">
+            Awaiting analysis...
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+    <h2>Project Roadmap</h2>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>Version 0.1</h3>
+            <p>Website and demonstration prototype.</p>
+        </div>
+
+        <div class="card">
+            <h3>Version 0.5</h3>
+            <p>Advanced threat detection engine.</p>
+        </div>
+
+        <div class="card">
+            <h3>Version 1.0</h3>
+            <p>Public release platform.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>AI SAFEGUARD</h3>
+
+    <p class="version">
+        Version 0.1 Alpha
+    </p>
+
+    <br>
+
+    <p>
+        Protecting the Future of AI
+    </p>
+
+    <br>
+
+    <p>
+        Created by Paul McCleave
+    </p>
+
+</footer>
+
+<script>
+
+function analyseText(){
+
+let text =
+document.getElementById("inputText").value.toLowerCase();
+
+if(text.trim()===""){
+document.getElementById("result").innerHTML =
+"Please enter text for analysis.";
+return;
+}
+
+let score = 0;
+
+const keywords = [
+"attack",
+"hack",
+"fraud",
+"scam",
+"steal",
+"exploit",
+"malware",
+"phishing",
+"deception",
+"threat"
+];
+
+keywords.forEach(word=>{
+if(text.includes(word)){
+score += 10;
+}
+});
+
+let level = "Low";
+let recommendation = "No significant risk detected.";
+
+if(score >= 20){
+level = "Moderate";
+recommendation =
+"Review content carefully before acting.";
+}
+
+if(score >= 40){
+level = "High";
+recommendation =
+"Potential threat indicators detected. Exercise caution.";
+}
+
+document.getElementById("result").innerHTML =
+`
+<h3>Assessment Complete</h3>
+<p><strong>Risk Score:</strong> ${score}/100</p>
+<p><strong>Risk Level:</strong> ${level}</p>
+<p><strong>Recommendation:</strong> ${recommendation}</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
