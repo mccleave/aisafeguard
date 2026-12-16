@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Country-level attack-source map for the AI SAFEGUARD monitoring platform.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Attack Map — AI SAFEGUARD</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1220;
+      color: #e5edf8;
+      --panel: #121d30;
+      --border: #263650;
+      --muted: #9aabc2;
+      --accent: #60d5f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 38px 20px;
+      background: radial-gradient(ellipse at 50% -20%, rgb(33 109 146 / 20%), transparent 55%), #0b1220;
+      line-height: 1.55;
+    }
+    .container { width: min(100%, 1120px); margin: 0 auto; }
+    .site-nav, .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    .site-nav { align-items: center; margin-bottom: 34px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .site-brand { color: #e5edf8; font-weight: 800; letter-spacing: .04em; text-decoration: none; }
+    .site-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    a { color: var(--accent); }
+    .site-links a, .site-footer a { text-decoration: none; }
+    .site-links a:hover, .site-footer a:hover { text-decoration: underline; }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.1rem, 6vw, 3rem); letter-spacing: -.05em; }
+    h2 { margin: 0 0 14px; font-size: 1.1rem; }
+    .subtitle, .note { color: var(--muted); }
+    .subtitle { margin: 9px 0 24px; }
+    .notice { margin: 22px 0; padding: 14px 16px; border: 1px solid #8a641c; border-radius: 12px; background: rgb(133 77 14 / 18%); }
+    .notice strong { color: #f7c66a; }
+    .card { min-width: 0; margin-top: 16px; padding: 22px; border: 1px solid var(--border); border-radius: 15px; background: linear-gradient(145deg, rgb(24 38 59 / 94%), rgb(16 27 44 / 96%)); }
+    .controls { display: flex; align-items: end; gap: 12px; }
+    label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 700; }
+    select { min-width: min(100%, 280px); padding: 10px 12px; border: 1px solid #354965; border-radius: 8px; background: #0b1423; color: inherit; font: inherit; }
+    select:focus-visible, button:focus-visible, path:focus-visible { outline: 3px solid rgb(96 213 242 / 65%); outline-offset: 3px; }
+    button { border: 0; border-radius: 8px; padding: 11px 16px; background: var(--accent); color: #06202a; font: inherit; font-weight: 750; cursor: pointer; }
+    button:hover { background: #91e8fb; }
+    .map-wrap { overflow-x: auto; margin: 10px 0; }
+    #worldMap { display: block; width: 100%; min-width: 620px; border-radius: 10px; background: #0a1626; }
+    #worldMap path { stroke: #516178; stroke-width: .55; vector-effect: non-scaling-stroke; }
+    #worldMap path:hover, #worldMap path:focus { stroke: #fff; stroke-width: 1.7; }
+    .country-0 { fill: #24354a; }
+    .country-1 { fill: #14536a; }
+    .country-2 { fill: #167f9d; }
+    .country-3 { fill: #3ab4c6; }
+    .country-4 { fill: #b7eef4; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
+    .swatch { width: 14px; height: 14px; border: 1px solid #516178; border-radius: 3px; }
+    .country-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .country-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: rgb(8 17 31 / 45%); }
+    .count { color: var(--accent); font-weight: 750; }
+    .status { min-height: 1.5em; color: var(--muted); }
+    .site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .84rem; }
+    @media (max-width: 680px) {
+      body { padding: 28px 14px; }
+      .site-nav { align-items: flex-start; flex-direction: column; }
+      .card { padding: 18px; }
+      .controls { align-items: stretch; flex-direction: column; }
+      select, button { width: 100%; }
+      .country-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="index.html">AI SAFEGUARD</a>
+      <div class="site-links">
+        <a href="index.html">Demonstrator</a>
+        <a href="charts.html">Charts</a>
+        <a href="map.html" aria-current="page">Attack map</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="staging.html">Staging notice</a>
+      </div>
+    </nav>
+    <header>
+      <p class="eyebrow">Platform view · Country-level only</p>
+      <h1>Attack-source map</h1>
+      <p class="subtitle">Aggregated source-country estimates from enrolled Linux SSH sensors.</p>
+    </header>
+    <aside class="notice"><strong>Location is approximate.</strong> IP geolocation may be incomplete or misleading because of VPNs, proxies, hosting providers, and shared networks. A country estimate does not identify a person, prove malicious intent, or establish where an attacker is located. Exact source IPs are not shown on this map.</aside>
+    <section class="card" aria-labelledby="map-controls-heading">
+      <h2 id="map-controls-heading">Select organization</h2>
+      <div class="controls">
+        <div>
+          <label for="organization">Organization</label>
+          <select id="organization" disabled><option>Loading organizations…</option></select>
+        </div>
+        <button id="refresh" type="button" disabled>Refresh map</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">Connecting to the protected monitoring platform…</p>
+    </section>
+    <section class="card" aria-labelledby="map-heading">
+      <h2 id="map-heading">Observed source countries</h2>
+      <p class="note" id="coverageNote">No country totals loaded.</p>
+      <div class="map-wrap">
+        <svg id="worldMap" viewBox="0 0 960 500" role="img" aria-label="World map showing approximate source-country event counts"></svg>
+      </div>
+      <div class="legend" aria-label="Map legend">
+        <span>Fewer events</span>
+        <span class="swatch country-0"></span>
+        <span class="swatch country-1"></span>
+        <span class="swatch country-2"></span>
+        <span class="swatch country-3"></span>
+        <span class="swatch country-4"></span>
+        <span>More events</span>
+      </div>
+      <ul class="country-list" id="countryList" aria-label="Country event totals"></ul>
+    </section>
+    <footer class="site-footer">
+      <span>AI SAFEGUARD · Staging platform</span>
+      <span>Country borders: Natural Earth public-domain data · <a href="staging.html">Staging notice</a></span>
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    const NS = "http://www.w3.org/2000/svg";
+    const organizationSelect = document.getElementById("organization");
+    const statusNode = document.getElementById("status");
+    const refreshButton = document.getElementById("refresh");
+    const countryList = document.getElementById("countryList");
+    const worldMap = document.getElementById("worldMap");
+    const counts = new Map();
+    const names = new Map();
+    function setStatus(message) {
+      statusNode.textContent = message;
+    }
+    async function getJson(url) {
+      const response = await fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } });
+      if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("Sign in through the configured OIDC gateway and confirm your organization access.");
+        }
+        if (response.status === 404) {
+          throw new Error("The protected platform API is not available at this site. Deploy this page on the same origin as the OIDC-protected API to view operational data.");
+        }
+        throw new Error(`The monitoring API returned HTTP ${response.status}.`);
+      }
+      return response.json();
+    }
+    function project(longitude, latitude) {
+      return [((longitude + 180) / 360) * 960, ((90 - latitude) / 180) * 500];
+    }
+    function ringPath(ring) {
+      return ring.map((point, index) => {
+        const [x, y] = project(point[0], point[1]);
+        return `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
+      }).join("") + "Z";
+    }
+    function featurePath(feature) {
+      const polygons = feature.geometry.type === "Polygon"
+        ? [feature.geometry.coordinates]
+        : feature.geometry.coordinates;
+      return polygons.map(polygon => polygon.map(ringPath).join("")).join("");
+    }
+    function eventCount(feature) {
+      return counts.get(feature.properties.code) || 0;
+    }
+    function intensity(value, maximum) {
+      if (!value) return 0;
+      return Math.min(4, Math.ceil(value / maximum * 4));
+    }
+    function renderMap(geojson) {
+      const max = Math.max(1, ...counts.values());
+      worldMap.replaceChildren();
+      for (const feature of geojson.features) {
+        const code = feature.properties.code;
+        const name = feature.properties.name || code;
+        const value = eventCount(feature);
+        names.set(code, name);
+        const shape = document.createElementNS(NS, "path");
+        shape.setAttribute("d", featurePath(feature));
+        shape.setAttribute("class", `country-${intensity(value, max)}`);
+        shape.setAttribute("tabindex", "0");
+        shape.setAttribute("aria-label", `${name}: ${value} recorded events`);
+        const title = document.createElementNS(NS, "title");
+        title.textContent = `${name}: ${value} events`;
+        shape.append(title);
+        worldMap.append(shape);
+      }
+    }
+    async function renderCountries(countries, unlocated) {
+      counts.clear();
+      for (const item of countries) {
+        if (typeof item.country_code === "string" && Number.isInteger(item.count)) {
+          counts.set(item.country_code.toUpperCase(), item.count);
+        }
+      }
+      const response = await fetch("assets/world-countries.geojson");
+      if (!response.ok) throw new Error("Map boundary data could not be loaded.");
+      renderMap(await response.json());
+      countryList.replaceChildren();
+      const sorted = [...counts].sort((a, b) => b[1] - a[1]);
+      for (const [code, count] of sorted) {
+        const row = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = names.get(code) || code;
+        const amount = document.createElement("span");
+        amount.className = "count";
+        amount.textContent = String(count);
+        row.append(name, amount);
+        countryList.append(row);
+      }
+      document.getElementById("coverageNote").textContent =
+        `${sorted.reduce((sum, [, count]) => sum + count, 0)} events located to ${sorted.length} countries; ${unlocated} events have no country estimate.`;
+      if (!sorted.length) {
+        const empty = document.createElement("li");
+        empty.textContent = "No country estimates yet. Configure a local GeoIP range database on the platform server.";
+        countryList.append(empty);
+      }
+    }
+    async function refreshMap() {
+      const organizationId = organizationSelect.value;
+      if (!organizationId) return;
+      refreshButton.disabled = true;
+      setStatus("Loading country-level aggregates…");
+      try {
+        const url = `/api/countries?organization_id=${encodeURIComponent(organizationId)}`;
+        const data = await getJson(url);
+        if (!data.geolocation_configured) {
+          setStatus("Server-side local GeoIP data is not configured. No external address lookups are performed.");
+        } else {
+          setStatus(data.note || "Country-level aggregates updated.");
+        }
+        await renderCountries(data.countries || [], data.unlocated_events || 0);
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : "The map could not be loaded.");
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+    async function initialize() {
+      try {
+        const data = await getJson("/api/organizations");
+        const organizations = Array.isArray(data.organizations) ? data.organizations : [];
+        organizationSelect.replaceChildren();
+        for (const organization of organizations) {
+          const option = document.createElement("option");
+          option.value = organization.id;
+          option.textContent = organization.name;
+          organizationSelect.append(option);
+        }
+        organizationSelect.disabled = organizations.length === 0;
+        refreshButton.disabled = organizations.length === 0;
+        if (!organizations.length) {
+          setStatus("Your OIDC account has no active organization membership.");
+          return;
+        }
+        await refreshMap();
+      } catch (error) {
+        organizationSelect.replaceChildren(new Option("Platform connection unavailable", ""));
+        setStatus(error instanceof Error ? error.message : "The monitoring platform could not be reached.");
+      }
+    }
+    organizationSelect.addEventListener("change", refreshMap);
+    refreshButton.addEventListener("click", refreshMap);
+    initialize();
+  </script>
+</body>
+</html>
