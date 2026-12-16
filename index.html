@@ -44,6 +44,15 @@
     .site-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .site-links a, .site-footer a { color: var(--accent); text-decoration: none; }
     .site-links a:hover, .site-footer a:hover { text-decoration: underline; }
+    .staging-banner {
+      margin: 0 0 28px;
+      padding: 16px 18px;
+      border: 1px solid #8a641c;
+      border-radius: 12px;
+      background: rgb(133 77 14 / 18%);
+    }
+    .staging-banner strong { display: block; margin-bottom: 4px; color: #f7c66a; }
+    .staging-banner p { margin: 0; color: #e5edf8; font-size: .9rem; }
     .eyebrow {
       margin: 0 0 8px;
       color: var(--accent);
@@ -259,8 +268,13 @@
       <div class="site-links">
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
+        <a href="staging.html">Staging Status</a>
       </div>
     </nav>
+    <aside class="staging-banner" aria-labelledby="staging-banner-title">
+      <strong id="staging-banner-title">Staging environment · Evaluation only</strong>
+      <p>The AI SAFEGUARD Platform is not production-ready and must not be relied upon for operational security monitoring or incident response. <a href="staging.html">Read the full staging notice</a>.</p>
+    </aside>
     <header>
       <p class="eyebrow">Cyber resilience demonstrator · Version 1.5</p>
       <h1>AI SAFEGUARD</h1>
@@ -352,7 +366,7 @@
     <p class="footnote">This prototype uses a general-purpose natural-language inference model for experimental, on-device classification; it is not trained or validated as a security detector. Model match scores are relative scores across the available labels, not probabilities that an incident occurred. Event text is analyzed in this browser and is not sent by the app for inference. Events are saved in local storage, which is not encrypted; do not enter secrets or sensitive personal information.</p>
     <footer class="site-footer">
       <span>AI SAFEGUARD · Cyber Resilience Demonstrator</span>
-      <span><a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a></span>
+      <span><a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a> · <a href="staging.html">Staging Status</a></span>
     </footer>
   </main>
 
