@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="About AI SAFEGUARD, a browser-based cyber-resilience demonstrator.">
+  <title>About Us — AI SAFEGUARD</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1220;
+      color: #e5edf8;
+      --border: #263650;
+      --muted: #9aabc2;
+      --accent: #60d5f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 40px 20px;
+      background: radial-gradient(ellipse at 50% -20%, rgb(33 109 146 / 20%), transparent 55%), #0b1220;
+      line-height: 1.65;
+    }
+    .container { width: min(100%, 900px); margin: 0 auto; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 48px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-brand { color: #e5edf8; font-weight: 800; letter-spacing: .04em; text-decoration: none; }
+    .site-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    a { color: var(--accent); }
+    .site-links a, .site-footer a { text-decoration: none; }
+    .site-links a:hover, .site-footer a:hover { text-decoration: underline; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.2rem); letter-spacing: -.05em; }
+    h2 { margin: 34px 0 10px; font-size: 1.2rem; }
+    p { max-width: 70ch; color: #c4d1e2; }
+    .card {
+      margin-top: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgb(24 38 59 / 94%), rgb(16 27 44 / 96%));
+    }
+    ul { padding-left: 22px; color: #c4d1e2; }
+    li + li { margin-top: 8px; }
+    .notice { color: var(--muted); font-size: .9rem; }
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    @media (max-width: 560px) {
+      body { padding: 28px 14px; }
+      .site-nav { align-items: flex-start; flex-direction: column; margin-bottom: 36px; }
+      .card { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="index.html">AI SAFEGUARD</a>
+      <div class="site-links">
+        <a href="about.html" aria-current="page">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </nav>
+
+    <header>
+      <p class="eyebrow">About the project</p>
+      <h1>Cyber resilience, made demonstrable.</h1>
+      <p>A browser-based proof of concept exploring how security events can be reviewed, categorized, and presented with clear limitations.</p>
+    </header>
+
+    <section class="card" aria-labelledby="what-heading">
+      <h2 id="what-heading">What is AI SAFEGUARD?</h2>
+      <p>AI SAFEGUARD is an experimental cyber-resilience demonstrator. It provides a small interface for assessing sample event descriptions, viewing suggested next steps, and exploring basic risk and resilience metrics.</p>
+      <p>The browser demo uses an on-device, general-purpose language model when available, with a clearly labelled keyword-rule fallback. Neither method is a validated security detector.</p>
+
+      <h2>What it demonstrates</h2>
+      <ul>
+        <li>Risk and broad event-category classification, with the analysis method shown.</li>
+        <li>Illustrative MITRE ATT&amp;CK context and defensive recommendations.</li>
+        <li>Local event history, trend summaries, and JSON/CSV reports.</li>
+        <li>A responsive, browser-based interface without an account or backend for the demo.</li>
+      </ul>
+
+      <h2>What it does not do</h2>
+      <ul>
+        <li>It does not monitor a device or network from this website.</li>
+        <li>It does not identify a person, establish intent, or determine who is responsible.</li>
+        <li>It does not replace professional security monitoring or incident response.</li>
+        <li>Its scores, categories, and recommendations are demonstrative and may be incorrect.</li>
+      </ul>
+      <p class="notice">Please do not enter credentials, sensitive personal information, or confidential incident details. Browser storage is local to your browser and is not encrypted by this prototype.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>AI SAFEGUARD · Cyber Resilience Demonstrator</span>
+      <span><a href="index.html">Home</a> · <a href="contact.html">Contact Us</a></span>
+    </footer>
+  </main>
+</body>
+</html>
