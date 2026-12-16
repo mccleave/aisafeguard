@@ -32,7 +32,7 @@ The demonstrator is educational and browser-based. The platform is an early back
 
 ## Run locally
 
-Open `index.html` from a local web server or publish it with GitHub Pages. The AI runtime is loaded as a browser module, so `file://` restrictions may prevent it from running when opened directly from disk. On first analysis, the browser needs network access to download the runtime and model weights; subsequent use may benefit from browser caching. No build process or separate application server is required.
+Open `index.html` from a local web server or publish it with GitHub Pages for the project home page. Select **Demo** to open `demo.html`, the browser demonstrator. The AI runtime is loaded as a browser module, so `file://` restrictions may prevent it from running when opened directly from disk. On first analysis, the browser needs network access to download the runtime and model weights; subsequent use may benefit from browser caching. No build process or separate application server is required.
 
 The prototype uses Transformers.js 3.7.2 and the `Xenova/mobilebert-uncased-mnli` model. Model load time and compatibility depend on the browser and device. If downloading or inference fails, the page reports that AI is unavailable and uses the keyword fallback so assessment remains usable.
 
@@ -73,7 +73,8 @@ Events, the resilience score, and score snapshots are stored in this browser's `
 
 ## Project files
 
-- [`index.html`](index.html) — single-page GitHub Pages prototype with local model inference.
+- [`index.html`](index.html) — project home page.
+- [`demo.html`](demo.html) — browser demonstrator with local model inference.
 - [`charts.html`](charts.html) and [`map.html`](map.html) — local demo charts and the protected platform country-map view.
 - [`assets/world-countries.geojson`](assets/world-countries.geojson) — simplified Natural Earth public-domain country boundaries for map rendering.
 - [`ROADMAP.md`](ROADMAP.md) — v1.2–v1.5 status and future direction.
