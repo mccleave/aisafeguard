@@ -11,7 +11,8 @@ main{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:12px
 textarea{box-sizing:border-box;width:100%;min-height:150px;font:inherit;padding:10px}
 button{font:inherit;font-weight:bold;padding:10px 18px;margin:8px 8px 0 0}
 #result{border-left:8px solid #567;padding:4px 14px;margin-top:18px;background:#f1f4f8}
-#result.high{border-color:#a11;background:#ffe6e5}#result.care{border-color:#a60;background:#fff2cc}
+#result.high{border-color:#a11;background:#ffe6e5}
+#result.care{border-color:#a60;background:#fff2cc}
 </style>
 </head>
 <body>
@@ -20,12 +21,24 @@ button{font:inherit;font-weight:bold;padding:10px 18px;margin:8px 8px 0 0}
 <p><strong>Experimental.</strong> It uses written rules, not AI, and it will miss scams. It cannot tell you that a message is safe. Your message is not sent or saved by this page.</p>
 <label for="msg"><strong>Paste the message, or describe the call (English only)</strong></label>
 <textarea id="msg" maxlength="2000"></textarea>
-<button type="button" id="go">Check</button><button type="button" id="clear">Clear</button>
-<div id="result" role="status" hidden><h2 id="verdict"></h2><ul id="why"></ul><p id="next"></p></div>
+<button type="button" id="go">Check</button>
+<button type="button" id="clear">Clear</button>
+<div id="result" role="status" hidden>
+<h2 id="verdict"></h2>
+<ul id="why"></ul>
+<p id="next"></p>
+</div>
 </main>
 <script>
 "use strict";
-const OFFICIAL=["gov.uk","nhs.uk","royalmail.com","evri.com","dpd.co.uk","netflix.com","amazon.co.uk","amazon.com","paypal.com","apple.com","microsoft.com","hsbc.co.uk","barclays.co.uk","lloydsbank.com","natwest.com","santander.co.uk"];
+
+const OFFICIAL=[
+"gov.uk","nhs.uk","royalmail.com","evri.com","dpd.co.uk",
+"netflix.com","amazon.co.uk","amazon.com","paypal.com",
+"apple.com","microsoft.com","hsbc.co.uk","barclays.co.uk",
+"lloydsbank.com","natwest.com","santander.co.uk"
+];
+
 const BRANDS=/royalmail|evri|dpd|netflix|amazon|paypal|apple|microsoft|hsbc|barclays|lloyds|natwest|santander|hmrc|dvla|gov|nhs/;
 const NEGATED=/\b(never|do not|don't|will not|won't|no need to|nothing to|no)\b/;
 
@@ -46,7 +59,8 @@ const RULES=[
 
 function links(text){
   const re=/(?<![@\w.-])(https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,}|\d{1,3}(?:\.\d{1,3}){3})(?![\w-])(\/\S*)?/g;
-  const out=[];let m;
+  const out=[];
+  let m;
   while((m=re.exec(text))){
     const host=m[2];
     const official=OFFICIAL.some(d=>host===d||host.endsWith("."+d));
@@ -57,44 +71,88 @@ function links(text){
 }
 
 function check(raw){
-  const text=raw.normalize("NFKC").toLowerCase().replace(/[\u200b-\u200f\u2060\ufeff]/g,"").replace(/[’‘]/g,"'");
+  const text=raw.normalize("NFKC").toLowerCase()
+    .replace(/[\u200b-\u200f\u2060\ufeff]/g,"")
+    .replace(/[’‘]/g,"'");
+
   /* split into clauses, keeping web addresses whole */
   const clauses=text.split(/[!?;\n]+|[.,](?=\s|$)|\b(?:but|however|instead)\b/);
-  const found=new Map(); let disclaimer=false;
+  const found=new Map();
+  let disclaimer=false;
+
   for(const c of clauses){
     for(const [id,pts,why,re,cancel] of RULES){
-      const m=re.exec(c); if(!m) continue;
-      if(cancel&&NEGATED.test(c.slice(0,m.index+m[1]?.length||m.index))){ if(id==="secret"||id==="money") disclaimer=true; continue; }
+      const m=re.exec(c);
+      if(!m) continue;
+      if(cancel&&NEGATED.test(c.slice(0,m.index+m[1]?.length||m.index))){
+        if(id==="secret"||id==="money") disclaimer=true;
+        continue;
+      }
       found.set(id,[pts,why]);
     }
   }
+
   const l=links(text);
-  if(l.some(x=>x.imitates)) found.set("fake",[5,"A web address uses an organisation's name but is not an address on this checker's official list"]);
-  else if(l.some(x=>x.odd)) found.set("odd",[3,"The web address is shortened or unusual, so you cannot see where it really goes"]);
-  else if(l.some(x=>!x.official)) found.set("link",[1,"Contains a web address this checker does not recognise"]);
-  if(disclaimer&&found.has("secret")) found.set("contra",[2,"Says one thing about security and then asks for the opposite"]);
-  const has=k=>found.has(k), anyLink=has("fake")||has("odd")||has("link");
-  if((has("bait")||has("threat"))&&(anyLink||has("click"))) found.set("combo",[2,"Combines a worry or reward with a request to respond"]);
+  if(l.some(x=>x.imitates))
+    found.set("fake",[5,"A web address uses an organisation's name but is not an address on this checker's official list"]);
+  else if(l.some(x=>x.odd))
+    found.set("odd",[3,"The web address is shortened or unusual, so you cannot see where it really goes"]);
+  else if(l.some(x=>!x.official))
+    found.set("link",[1,"Contains a web address this checker does not recognise"]);
+
+  if(disclaimer&&found.has("secret"))
+    found.set("contra",[2,"Says one thing about security and then asks for the opposite"]);
+
+  const has=k=>found.has(k);
+  const anyLink=has("fake")||has("odd")||has("link");
+  if((has("bait")||has("threat"))&&(anyLink||has("click")))
+    found.set("combo",[2,"Combines a worry or reward with a request to respond"]);
+
   const score=[...found.values()].reduce((n,v)=>n+v[0],0);
-  return {level:score>=5?"high":score>=2?"care":"unknown",score,why:[...found.values()].map(v=>v[1])};
+  return {
+    level:score>=5?"high":score>=2?"care":"unknown",
+    score,
+    why:[...found.values()].map(v=>v[1])
+  };
 }
 
 if(typeof document!=="undefined"){
   const $=id=>document.getElementById(id);
   const VIEW={
     high:["Stop: strong warning signs","Do not pay, click, reply or share anything. Contact the organisation or person using a number you already trust. If you have already paid or shared bank details, call your bank now."],
-    care:["Be careful: some warning signs","Check with the organisation or person using contact details you already trust, not ones in the message."],
-    unknown:["Cannot tell","No strong pattern was found. This does NOT mean the message is safe. Check anything unexpected independently."]};
+    care:["Be careful: some warning signs","Check with the  person using contact details you already trust, not ones in the message."],
+    unknown:["Cannot tell","No strong pattern was found. This does NOT mean the message is safe. Check anything unexpected independently."]
+  };
+
   const reset=()=>$("result").hidden=true;
   $("msg").addEventListener("input",reset);
-  $("clear").addEventListener("click",()=>{$("msg").value="";reset();$("msg").focus();});
+  $("clear").addEventListener("click",()=>{
+    $("msg").value="";
+    reset();
+    $("msg").focus();
+  });
   $("go").addEventListener("click",()=>{
-    const t=$("msg").value.trim(), box=$("result"); box.hidden=false; $("why").replaceChildren();
-    if(!t){box.className="";$("verdict").textContent="Nothing to check";$("next").textContent="Please enter a message.";return;}
-    const r=check(t); box.className=r.level; $("verdict").textContent=VIEW[r.level][0]; $("next").textContent=VIEW[r.level][1];
-    for(const w of r.why){const li=document.createElement("li");li.textContent=w;$("why").appendChild(li);}
+    const t=$("msg").value.trim(), box=$("result");
+    box.hidden=false;
+    $("why").replaceChildren();
+    if(!t){
+      box.className="";
+      $("verdict").textContent="Nothing to check";
+      $("next").textContent="Please enter a message.";
+      return;
+    }
+    const r=check(t);
+    box.className=r.level;
+    $("verdict").textContent=VIEW[r.level][0];
+    $("next").textContent=VIEW[r.level][1];
+    for(const w of r.why){
+      const li=document.createElement("li");
+      li.textContent=w;
+      $("why").appendChild(li);
+    }
   });
 }
+
 if(typeof module!=="undefined") module.exports={check};
 </script>
 </body>
