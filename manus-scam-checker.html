@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A privacy-first scam message checker. Analyze suspicious messages locally in your browser.">
+  <title>Manus AI Scam Checker | Experimental Edition</title>
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #526775;
+      --paper: #f4f8f7;
+      --surface: #fff;
+      --line: #d7e2e1;
+      --teal: #006c67;
+      --teal-dark: #005550;
+      --teal-pale: #e6f4f1;
+      --amber: #865500;
+      --amber-pale: #fff4d9;
+      --red: #9d2c2c;
+      --red-pale: #fff0ed;
+      --focus: #f0a900;
+      --shadow: 0 18px 50px rgba(21, 55, 62, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.55; }
+    a { color: var(--teal-dark); }
+    button, textarea { font: inherit; }
+    .topbar { background: #103b44; color: #fff; }
+    .topbar-inner { max-width: 1080px; margin: auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: .01em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.55); border-radius: 10px; color: #bde9dc; font-size: 19px; }
+    .topnote { color: #d8e8e6; font-size: .88rem; }
+    main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
+    .hero { max-width: 750px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow { margin: 0 0 9px; color: var(--teal); text-transform: uppercase; font-weight: 800; font-size: .76rem; letter-spacing: .14em; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; letter-spacing: -.045em; }
+    .lede { margin: 15px auto 0; max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); gap: 22px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .checker { padding: clamp(20px, 4vw, 32px); }
+    .checker h2, .side h2 { margin: 0 0 7px; font-size: 1.2rem; }
+    .subcopy { margin: 0 0 18px; color: var(--muted); font-size: .94rem; }
+    label { display: block; margin: 0 0 8px; font-weight: 700; }
+    textarea { width: 100%; min-height: 210px; padding: 15px 16px; resize: vertical; border: 1px solid #9eb4b7; border-radius: 12px; color: var(--ink); background: #fcfefe; line-height: 1.55; }
+    textarea::placeholder { color: #72858c; }
+    textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .meta-row { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .84rem; margin-top: 8px; }
+    .privacy-inline { display: flex; gap: 9px; align-items: flex-start; margin: 17px 0 18px; padding: 12px 14px; background: var(--teal-pale); border-radius: 11px; color: #244b4b; font-size: .89rem; }
+    .privacy-inline strong { color: #143d3c; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { min-height: 46px; border: 0; border-radius: 11px; padding: 11px 18px; cursor: pointer; font-weight: 750; }
+    .primary { color: #fff; background: var(--teal); }
+    .primary:hover { background: var(--teal-dark); }
+    .secondary { color: #26424b; background: #edf3f3; border: 1px solid var(--line); }
+    .secondary:hover { background: #e0ebea; }
+    .side { padding: 23px; }
+    .side + .side { margin-top: 16px; }
+    .side p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .side ul { padding-left: 20px; margin: 13px 0 0; color: var(--muted); font-size: .93rem; }
+    .side li + li { margin-top: 8px; }
+    .not-proof { border-left: 4px solid #d99500; background: #fffaf0; }
+    .not-proof h2 { color: #704900; }
+    #results { margin-top: 22px; }
+    #results[hidden] { display: none; }
+    .result-card { padding: clamp(20px, 4vw, 28px); }
+    .result-head { display: flex; gap: 16px; align-items: flex-start; }
+    .result-icon { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 13px; font-weight: 900; font-size: 1.2rem; }
+    .low .result-icon { color: var(--teal-dark); background: var(--teal-pale); }
+    .medium .result-icon { color: var(--amber); background: var(--amber-pale); }
+    .high .result-icon { color: var(--red); background: var(--red-pale); }
+    .result-card h2 { margin: 0; font-size: 1.34rem; }
+    .result-card .summary { margin: 4px 0 0; color: var(--muted); }
+    .meter { height: 9px; overflow: hidden; background: #e8eeee; border-radius: 99px; margin: 19px 0 5px; }
+    .meter-fill { height: 100%; width: 0; background: var(--teal); border-radius: inherit; transition: width .25s ease; }
+    .medium .meter-fill { background: #c28300; }
+    .high .meter-fill { background: #ba4540; }
+    .meter-caption { color: var(--muted); font-size: .82rem; }
+    .signals-heading { margin: 22px 0 9px; font-size: 1rem; }
+    .signal-list { display: grid; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .signal { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; }
+    .signal strong { display: block; margin-bottom: 3px; }
+    .signal span { display: block; color: var(--muted); font-size: .9rem; }
+    .no-signals { padding: 15px; border-radius: 11px; background: var(--teal-pale); color: #244b4b; }
+    .next-steps { margin-top: 18px; padding: 15px 16px; border-radius: 12px; background: #f2f6f6; }
+    .next-steps strong { display: block; margin-bottom: 5px; }
+    .next-steps p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .disclaimer { margin: 16px 0 0; color: var(--muted); font-size: .83rem; }
+    footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 30px; text-align: center; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 760px) {
+      main { padding-top: 34px; }
+      .layout { grid-template-columns: 1fr; }
+      .side + .side { margin-top: 12px; }
+    }
+    @media (max-width: 480px) {
+      .topbar-inner { padding: 12px 16px; }
+      .topnote { max-width: 135px; text-align: right; line-height: 1.3; }
+      main { padding: 30px 15px 42px; }
+      .hero { margin-bottom: 23px; }
+      textarea { min-height: 190px; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .actions button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span>Manus AI Scam Checker <span style="font-weight:500">| Experimental Edition</span></span></div>
+      <div class="topnote">Rule-based prototype · Private by design</div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Pause · Check · Verify</p>
+      <h1 id="page-title">Could this message be a scam?</h1>
+      <p class="lede">Paste a suspicious text, email, or message to check for common warning signs. Your text stays in this browser.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel checker" aria-labelledby="checker-title">
+        <h2 id="checker-title">Check a message</h2>
+        <p class="subcopy">Include the wording and any web address shown in the message. Do not include passwords, one-time codes, or information you would not want on your screen.</p>
+        <label for="message">Message text</label>
+        <textarea id="message" maxlength="20000" spellcheck="true" placeholder="Paste the message here…" aria-describedby="input-help privacy-note"></textarea>
+        <div class="meta-row"><span id="input-help">Up to 20,000 characters</span><span id="char-count" aria-live="polite">0 / 20,000</span></div>
+        <div class="privacy-inline" id="privacy-note"><span aria-hidden="true">●</span><span><strong>Privacy:</strong> Analysis runs on this page. Nothing is uploaded, saved, or sent to a server. Avoid entering sensitive personal information.</span></div>
+        <div class="actions">
+          <button class="primary" id="check-button" type="button">Check for warning signs</button>
+          <button class="secondary" id="clear-button" type="button">Clear message</button>
+        </div>
+      </section>
+
+      <aside aria-label="Safety guidance">
+        <section class="panel side">
+          <h2>What this checks</h2>
+          <p>The checker looks for patterns commonly used in scam messages, such as:</p>
+          <ul>
+            <li>Pressure, threats, or unusually urgent deadlines</li>
+            <li>Requests for passwords, login codes, or payment</li>
+            <li>Suspicious-looking links or brand impersonation clues</li>
+            <li>Unexpected prizes, refunds, deliveries, or account alerts</li>
+          </ul>
+        </section>
+        <section class="panel side not-proof">
+          <h2>A check is not a verdict</h2>
+          <p>Scams can avoid these patterns, and legitimate messages can contain them. A low score does not mean a message is safe. Verify independently using a contact method you already trust.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section id="results" class="panel result-card" aria-live="polite" aria-atomic="false" hidden>
+      <div class="result-head">
+        <div class="result-icon" id="result-icon" aria-hidden="true">i</div>
+        <div>
+          <h2 id="result-title">Check complete</h2>
+          <p class="summary" id="result-summary"></p>
+        </div>
+      </div>
+      <div class="meter" role="img" aria-label="Heuristic risk indicator"><div class="meter-fill" id="meter-fill"></div></div>
+      <div class="meter-caption" id="meter-caption"></div>
+      <h3 class="signals-heading" id="signals-heading">Signals found</h3>
+      <ul class="signal-list" id="signal-list"></ul>
+      <div class="next-steps"><strong>Safer next steps</strong><p id="next-steps-copy"></p></div>
+      <p class="disclaimer">This is a simple, locally-run pattern check—not an authoritative fraud assessment. It does not verify senders, destinations, accounts, or current reports of fraud. Do not use it as a substitute for advice from your bank, service provider, or relevant authorities.</p>
+    </section>
+  </main>
+  <footer>Manus AI Scam Checker | Experimental Edition · Rule-based prototype. No message content is transmitted by this page.</footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const input = document.getElementById('message');
+      const count = document.getElementById('char-count');
+      const results = document.getElementById('results');
+      const signalList = document.getElementById('signal-list');
+      const MAX = 20000;
+      const rules = [
+        {
+          id: 'credential', weight: 30, title: 'A request for sensitive access details',
+          explanation: 'The message appears to ask for a password, one-time passcode, PIN, or recovery code. Legitimate support staff should not ask you to reveal these secrets in a message.',
+          patterns: [/\b(?:password|passcode|one[- ]time code|verification code|login code|security code|recovery code|\bpin\b)\b/gi]
+        },
+        {
+          id: 'payment', weight: 25, title: 'A request for risky or unusual payment',
+          explanation: 'The wording mentions payment methods often abused in scams, such as gift cards, cryptocurrency, or wire transfers. These payment methods can be difficult to reverse.',
+          patterns: [/\b(?:gift cards?|crypto(?:currency)?|bitcoin|wire transfer|western union|moneygram)\b/gi]
+        },
+        {
+          id: 'urgent', weight: 17, title: 'Pressure to act immediately',
+          explanation: 'Urgency, threats, or a short deadline can be used to stop people from checking a claim carefully.',
+          patterns: [/\b(?:act now|immediately|urgent(?:ly)?|within (?:\d+|\w+) hours?|final (?:notice|warning)|today only|account (?:will be|has been) (?:suspended|locked|closed)|last chance|avoid (?:arrest|suspension|closure))\b/gi]
+        },
+        {
+          id: 'authority', weight: 12, title: 'Possible authority or trusted-brand impersonation',
+          explanation: 'The message invokes a bank, government, police, tax, delivery, or well-known technology company. That alone is not proof of fraud; verify through its official app or a number you already know.',
+          patterns: [/\b(?:bank|government|police|irs|hmrc|tax office|customs|support team|security team|microsoft|apple|amazon|paypal|netflix|parcel|delivery company)\b/gi]
+        },
+        {
+          id: 'reward', weight: 15, title: 'An unexpected prize, refund, or windfall',
+          explanation: 'Unexpected prizes, grants, refunds, or winnings can be used to lure people into paying fees or sharing information. Check through the organisation’s independently reached official channel.',
+          patterns: [/\b(?:you(?:'|’)ve|you have) (?:won|been selected)|claim your (?:prize|reward|refund)|free (?:gift|prize)|cash prize|unclaimed (?:funds|money)|grant approved\b/gi]
+        },
+        {
+          id: 'personal-info', weight: 20, title: 'A request for personal or financial information',
+          explanation: 'The text may be seeking information such as card, bank, identity, or account details. Do not provide these through a message link or an unverified contact.',
+          patterns: [/\b(?:enter|confirm|verify|update|send|provide) (?:your )?(?:bank details|card details|credit card|debit card|social security|national insurance|account details|date of birth|identity details)\b/gi]
+        }
+      ];
+      const trustedHostSuffixes = [
+        'paypal.com', 'amazon.com', 'microsoft.com', 'apple.com', 'google.com',
+        'netflix.com', 'gov.uk', 'irs.gov', 'bankofamerica.com'
+      ];
+      const urlPattern = /(?:https?:\/\/|www\.)[^\s<>()\[\]"']+/gi;
+
+      function findEvidence(text, patterns) {
+        for (const pattern of patterns) {
+          pattern.lastIndex = 0;
+          const match = pattern.exec(text);
+          if (match) return match[0].slice(0, 100);
+        }
+        return '';
+      }
+      function inspectUrls(text) {
+        const found = [];
+        const seen = new Set();
+        const matches = text.match(urlPattern) || [];
+        for (let raw of matches) {
+          raw = raw.replace(/[.,!?;:]+$/, '');
+          const normalized = raw.startsWith('www.') ? 'https://' + raw : raw;
+          if (seen.has(normalized)) continue;
+          seen.add(normalized);
+          let parsed;
+          try { parsed = new URL(normalized); } catch (_) { continue; }
+          const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+          if (!host) continue;
+          if (parsed.username || parsed.password) {
+            found.push({ id: 'url-userinfo-' + found.length, weight: 30, title: 'A link contains confusing sign-in details', explanation: 'This URL includes text before the host that can disguise where it leads. Do not open it; visit the service by typing its known address yourself.', evidence: raw.slice(0, 100) });
+          }
+          if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':')) {
+            found.push({ id: 'url-ip-' + found.length, weight: 22, title: 'A link uses a raw network address', explanation: 'The link points to a numeric network address rather than a recognisable domain. That is unusual for consumer account messages, though not conclusive by itself.', evidence: host });
+          }
+          if (host.includes('xn--')) {
+            found.push({ id: 'url-punycode-' + found.length, weight: 22, title: 'A link uses an internationalised domain encoding', explanation: 'Some lookalike domains use encoded characters that resemble familiar letters. This check cannot reliably determine what the visible characters mean; verify independently.', evidence: host });
+          }
+          if (parsed.protocol !== 'https:') {
+            found.push({ id: 'url-http-' + found.length, weight: 12, title: 'A link does not use HTTPS', explanation: 'This URL is not using HTTPS. That is a warning sign, but HTTPS alone does not prove a site is legitimate.', evidence: raw.slice(0, 100) });
+          }
+          const brandNames = ['paypal', 'amazon', 'microsoft', 'apple', 'google', 'netflix'];
+          for (const brand of brandNames) {
+            if (host.includes(brand) && !trustedHostSuffixes.some(domain => host === domain || host.endsWith('.' + domain))) {
+              found.push({ id: 'url-brand-' + brand + '-' + found.length, weight: 25, title: 'A link may be imitating a familiar brand', explanation: 'The hostname contains a well-known brand name but does not end in one of this prototype’s small list of known official domains. This list is incomplete and can produce false alarms; confirm the exact domain independently.', evidence: host });
+              break;
+            }
+          }
+          if (/(?:bit\.ly|tinyurl\.com|t\.co|ow\.ly|is\.gd)$/i.test(host)) {
+            found.push({ id: 'url-short-' + found.length, weight: 12, title: 'A shortened link hides its final destination', explanation: 'Shortened URLs conceal the destination in the message. Do not rely on the displayed text; navigate to the organisation through a route you already trust.', evidence: host });
+          }
+        }
+        return found;
+      }
+      function analyze(text) {
+        const signals = [];
+        for (const rule of rules) {
+          const evidence = findEvidence(text, rule.patterns);
+          if (evidence) signals.push({ ...rule, evidence });
+        }
+        signals.push(...inspectUrls(text));
+        const score = Math.min(100, signals.reduce((sum, item) => sum + item.weight, 0));
+        return { signals, score };
+      }
+      function setText(id, value) { document.getElementById(id).textContent = value; }
+      function render(data) {
+        const { signals, score } = data;
+        const band = score >= 50 ? 'high' : score >= 25 ? 'medium' : 'low';
+        results.hidden = false;
+        results.classList.remove('low', 'medium', 'high');
+        results.classList.add(band);
+        setText('result-icon', band === 'high' ? '!' : band === 'medium' ? '!' : 'i');
+        const titles = { high: 'Several strong warning signs', medium: 'Some warning signs found', low: 'Few of these warning signs found' };
+        const summaries = {
+          high: 'This message contains multiple patterns often seen in scams. Treat it with caution and verify the claim independently.',
+          medium: 'The message contains patterns worth checking carefully before you act.',
+          low: 'This pattern check found few of the warning signs it knows about. That does not establish that the message is genuine or safe.'
+        };
+        setText('result-title', titles[band]);
+        setText('result-summary', summaries[band]);
+        document.getElementById('meter-fill').style.width = score + '%';
+        document.getElementById('meter-caption').textContent = 'Heuristic indicator: ' + score + ' / 100 · ' + (band === 'high' ? 'higher pattern match' : band === 'medium' ? 'some patterns matched' : 'few patterns matched');
+        signalList.replaceChildren();
+        if (signals.length) {
+          for (const signal of signals) {
+            const li = document.createElement('li'); li.className = 'signal';
+            const title = document.createElement('strong'); title.textContent = signal.title;
+            const explanation = document.createElement('span'); explanation.textContent = signal.explanation;
+            li.append(title, explanation);
+            if (signal.evidence) { const quote = document.createElement('span'); quote.textContent = 'Matched text or address: “' + signal.evidence + '”'; li.append(quote); }
+            signalList.append(li);
+          }
+        } else {
+          const li = document.createElement('li'); li.className = 'no-signals';
+          li.textContent = 'No rules in this small prototype matched. Scams that use different wording, images, voice, or context can still be missed.';
+          signalList.append(li);
+        }
+        setText('next-steps-copy', band === 'high'
+          ? 'Do not reply, click links, download attachments, or send money. Contact the claimed organisation using its official app, a website address you type yourself, or a trusted number already on your card or statement. If you shared payment or login details, contact your bank or provider promptly.'
+          : 'Pause before acting. Reach the claimed person or organisation through a separate, trusted channel—not by replying, calling a number in the message, or following its link. Never share a password or one-time code.');
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      input.addEventListener('input', () => { count.textContent = input.value.length + ' / ' + MAX; });
+      document.getElementById('check-button').addEventListener('click', () => {
+        const text = input.value.trim();
+        if (!text) {
+          input.setCustomValidity('Paste a message before running a check.');
+          input.reportValidity();
+          input.addEventListener('input', () => input.setCustomValidity(''), { once: true });
+          return;
+        }
+        render(analyze(text));
+      });
+      document.getElementById('clear-button').addEventListener('click', () => {
+        input.value = ''; count.textContent = '0 / ' + MAX; input.setCustomValidity('');
+        results.hidden = true; results.classList.remove('low', 'medium', 'high'); signalList.replaceChildren();
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
