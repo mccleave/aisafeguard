@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>ChatGPT Scam Shield | AI SAFEGUARD</title>
+<style>
+:root{color-scheme:light;--navy:#10243a;--blue:#175c91;--ink:#172536;--muted:#586779;--line:#d8e0e8;--paper:#f4f7fa;--white:#fff;--red:#a32929;--amber:#855600;--green:#17633b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10243a,#174d72);color:white;padding:32px 20px 28px}
+.wrap{max-width:920px;margin:auto;padding:0 18px}header .eyebrow{font-size:.78rem;letter-spacing:.13em;font-weight:700;opacity:.85}h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12;margin:8px 0}header p{max-width:720px;margin:10px 0 0;color:#e0edf7}
+main{padding:24px 0 42px}.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:22px;margin:0 0 18px;box-shadow:0 5px 20px #18324a0a}
+h2{font-size:1.2rem;margin:0 0 12px}label{display:block;font-weight:700;margin:15px 0 6px}textarea,input{display:block;width:100%;border:1px solid #aebbc9;border-radius:9px;padding:12px;font:inherit;color:var(--ink);background:white}textarea{min-height:170px;resize:vertical}input:focus,textarea:focus,button:focus-visible{outline:3px solid #8bc5f2;outline-offset:2px}.hint{font-size:.88rem;color:var(--muted);margin:6px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}button{border:0;border-radius:9px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e8eef4;color:var(--navy)}
+.result{display:none}.result.show{display:block}.status{border-left:5px solid #64748b;background:#f1f5f9;padding:14px;border-radius:8px;margin:12px 0}.status.low{border-color:var(--green)}.status.caution{border-color:#b7791f}.status.high{border-color:var(--red)}.status.unknown{border-color:#64748b}.status strong{display:block;font-size:1.08rem}.score{font-size:.9rem;color:var(--muted)}
+ul{padding-left:22px}li{margin:7px 0}.tag{display:inline-block;border-radius:20px;background:#eaf0f6;padding:3px 9px;font-size:.8rem;font-weight:700;margin:3px 4px 3px 0}
+.note{font-size:.9rem;color:var(--muted)}.warning{background:#fff7e7;border:1px solid #ead5a5;border-radius:10px;padding:13px}.footer{color:var(--muted);font-size:.86rem;text-align:center;padding:5px 0 25px}a{color:#155d91}
+@media(max-width:600px){.panel{padding:17px}header{padding-top:25px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">AI SAFEGUARD · INDEPENDENT EXPERIMENTAL CONTRIBUTION</div>
+<h1>🛡️ ChatGPT Scam Shield</h1>
+<p>Check a suspicious message or website address for common fraud warning signs. The analysis runs locally in your browser; it does not connect to ChatGPT or send your submission to a server.</p>
+</div></header>
+<main class="wrap">
+<section class="panel" aria-labelledby="check-title">
+<h2 id="check-title">Examine a message or website</h2>
+<p class="note">Paste the message, email, SMS or website address. You can provide both a message and a URL.</p>
+<label for="message">Message or email text</label>
+<textarea id="message" maxlength="20000" placeholder="Paste the suspicious message here. Remove personal information first."></textarea>
+<label for="url">Website address (optional)</label>
+<input id="url" type="text" inputmode="url" maxlength="2048" placeholder="https://example.com">
+<p class="hint">Do not open a suspicious link to test it. Copy the address as text instead.</p>
+<div class="actions"><button class="primary" id="analyse" type="button">Analyse for warning signs</button><button class="secondary" id="clear" type="button">Clear</button></div>
+</section>
+<section class="panel result" id="result" aria-live="polite" aria-atomic="false">
+<h2>Assessment</h2>
+<div id="status" class="status"></div>
+<div id="findings"></div>
+<div class="warning"><strong>Important:</strong> This is an experimental screening aid, not a security verdict. Scammers change tactics, and legitimate messages can contain similar wording. Verify unexpected requests using contact details you obtain independently.</div>
+<div class="actions"><button class="secondary" id="copy" type="button">Copy assessment</button></div>
+</section>
+<section class="panel">
+<h2>What this checker looks for</h2>
+<ul>
+<li>Pressure to act immediately, threats or unusual secrecy.</li>
+<li>Requests for passwords, one-time codes, recovery phrases or remote access.</li>
+<li>Unexpected payments, gift cards, cryptocurrency or bank transfers.</li>
+<li>Prize, refund, parcel and investment claims that may be used as lures.</li>
+<li>URL features such as deceptive user-info sections, IP-address hosts, punycode and known URL-shortening services.</li>
+</ul>
+<p class="note">A URL's appearance alone cannot establish whether a website is safe. This checker does not visit websites, inspect certificates, query domain reputation services or verify the identity of a sender.</p>
+</section>
+</main>
+<div class="footer wrap">AI SAFEGUARD · ChatGPT Scam Shield · Experimental edition · No live AI connection</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const patterns = [
+ {name:"Urgency or pressure",re:/\b(urgent|immediately|act now|within (?:24|48) hours|final warning|account will be (?:closed|suspended|blocked)|last chance| сегодня)\b/i,points:2,why:"The message pressures the recipient to act quickly. Scammers often use urgency to discourage independent checks."},
+ {name:"Credential or authentication request",re:/\b(password| passcode|one[- ]time (?:code|password|passcode)|verification code|security code|2fa code|authentication code|recovery phrase|seed phrase|private key)\b/i,points:4,why:"It mentions sensitive login or authentication information. Never disclose passwords, one-time codes or wallet recovery phrases to someone who contacts you."},
+ {name:"Payment or transfer request",re:/\b(bank transfer|wire transfer|send money|make a payment|pay now|payment required|gift cards?|prepaid cards?|bitcoin|cryptocurrency|crypto wallet|usdt|western union|moneygram)\b/i,points:3,why:"It refers to a payment method or transfer. Verify the request through a trusted channel before paying."},
+ {name:"Threat or account scare",re:/\b(legal action|arrest warrant|police will|account suspended|account locked|unusual activity|your account is compromised|penalty|fine will be imposed)\b/i,points:2,why:"Threats or alarming account claims can be used to make people react without checking."},
+ {name:"Prize, reward or unexpected benefit",re:/\b(you have won|winner|claim your prize|free gift|guaranteed returns?|risk[- ]free profit|double your money|exclusive reward)\b/i,points:2,why:"Unexpected prizes or guaranteed returns are common lures. Check whether you entered the promotion and verify the organisation independently."},
+ {name:"Parcel, delivery or customs lure",re:/\b(missed delivery|parcel held|redelivery fee|customs fee|shipping fee|delivery failed|track your parcel)\b/i,points:2,why:"Unexpected delivery messages can be used to obtain card details or personal information. Check directly with the courier using its official app or website."},
+ {name:"Secrecy or unusual instructions",re:/\b(do not tell anyone|keep this confidential|秘密|don't discuss this|do not contact your bank|ignore warnings|stay on the line)\b/i,points:3,why:"Instructions to keep a transaction secret or avoid normal checks are strong social-engineering warning signs."},
+ {name:"Remote access or device control",re:/\b(remote access|install (?:this )?software|anydesk|teamviewer|screen sharing|let me control your computer)\b/i,points:3,why:"Unexpected requests to install remote-access tools or share your screen can expose accounts and devices."}
+];
+const shorteners = new Set(["bit.ly","tinyurl.com","t.co","goo.gl","is.gd","ow.ly","cutt.ly","rb.gy","shorturl.at"]);
+function parseUrl(raw){
+ let value=raw.trim(); if(!value)return null;
+ if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value="https://"+value;
+ try { const u=new URL(value); if(!["http:","https:"].includes(u.protocol)) return {error:"Only ordinary HTTP or HTTPS website addresses can be assessed."}; return {u}; }
+ catch { return {error:"The address could not be parsed. Check that it is complete and correctly copied."}; }
+}
+function analyse(){
+ const message=$("message").value.trim(), rawUrl=$("url").value.trim();
+ if(!message&&!rawUrl){$("message").focus();return;}
+ let score=0, findings=[];
+ for(const p of patterns){if(message&&p.re.test(message)){score+=p.points;findings.push({name:p.name,why:p.why});}}
+ if(message){
+  if(/\b(?:https?:\/\/|www\.)[^\s<>"']+/i.test(message)){score+=1;findings.push({name:"Link included in message",why:"The message contains a web link. Check the exact domain carefully and avoid signing in through links in unexpected messages."});}
+  if(/\b(?:sort code|account number|card number|cvv|security answer)\b/i.test(message)){score+=3;findings.push({name:"Financial or identity information mentioned",why:"The message refers to sensitive financial or identity details. Do not submit these through an unsolicited link or reply."});}
+ }
+ if(rawUrl){
+  const parsed=parseUrl(rawUrl);
+  if(parsed.error){findings.push({name:"URL could not be assessed",why:parsed.error});}
+  else {
+   const u=parsed.u, host=u.hostname.toLowerCase().replace(/\.$/,"");
+   if(u.username||u.password){score+=4;findings.push({name:"URL contains user information before the host",why:"This URL includes text before the @ symbol. Such URLs can disguise the real destination; do not open it."});}
+   if(u.protocol==="http:"){score+=1;findings.push({name:"Unencrypted HTTP address",why:"The address uses HTTP rather than HTTPS. This does not prove fraud, but information sent to the site may not be protected in transit."});}
+   if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)){score+=3;findings.push({name:"IP address used as website host",why:"The website uses a numeric IP address instead of a familiar domain. This can be legitimate, but is unusual for many consumer services."});}
+   if(host.startsWith("xn--")||host.split(".").some(x=>x.startsWith("xn--"))){score+=3;findings.push({name:"Internationalised / punycode domain",why:"The domain contains punycode. Some lookalike domains use similar-looking characters; inspect the spelling carefully."});}
+   if(shorteners.has(host)){score+=2;findings.push({name:"URL-shortening service",why:"The shortened address hides its final destination. Only follow it if you can independently verify who sent it and where it leads."});}
+   if(host.split(".").length>=5){score+=1;findings.push({name:"Unusually deep subdomain structure",why:"The address has several subdomain levels. This is not proof of fraud, but check which organisation actually controls the registrable domain."});}
+   if(u.hostname.includes(" ")||u.hostname.includes("_")){score+=2;findings.push({name:"Unusual hostname characters",why:"The hostname contains characters not normally used in standard public website domains."});}
+   if(!findings.some(f=>f.name==="URL could not be assessed")) findings.push({name:"URL parsed",why:"The address was inspected for a small set of structural warning signs only. Its ownership, reputation and actual page content have not been verified."});
+  }
+ }
+ let level,cls,summary;
+ if(!message&&!rawUrl){level="Insufficient information";cls="unknown";summary="No material was supplied.";}
+ else if(findings.length===0){level="Insufficient information";cls="unknown";summary="No matching warning signs were found by these limited checks. This does not establish that the message or website is genuine.";}
+ else if(score>=7){level="High concern";cls="high";summary="Several significant warning signs were identified. Do not click links, share information or send money until you have independently verified the request.";}
+ else if(score>=3){level="Caution";cls="caution";summary="One or more warning signs were identified. Pause and verify the sender and request using a trusted route.";}
+ else {level="Low concern";cls="low";summary="Few warning signs were identified by these checks. A scam may still be present; this is not a safety clearance.";}
+ const status=$("status");status.className="status "+cls;status.innerHTML="<strong>"+level+"</strong><span>"+summary+"</span><div class='score'>Heuristic indicator score: "+score+" · Not a probability of fraud</div>";
+ const out=$("findings");out.innerHTML="";
+ if(findings.length){const h=document.createElement("h3");h.textContent="Observed indicators";out.appendChild(h);const ul=document.createElement("ul");findings.forEach(f=>{const li=document.createElement("li");const b=document.createElement("strong");b.textContent=f.name+": ";li.append(b,document.createTextNode(f.why));ul.appendChild(li);});out.appendChild(ul);}
+ else {const p=document.createElement("p");p.textContent="No indicators matched. The rules are deliberately limited and cannot detect every scam.";out.appendChild(p);}
+ $("result").classList.add("show");$("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("analyse").addEventListener("click",analyse);
+$("clear").addEventListener("click",()=>{$("message").value="";$("url").value="";$("result").classList.remove("show");$("message").focus();});
+$("copy").addEventListener("click",async()=>{const text=$("status").innerText+"\n\n"+$("findings").innerText+"\n\nExperimental screening aid; not a security verdict.";try{await navigator.clipboard.writeText(text);$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy assessment",1800);}catch{$("copy").textContent="Copy unavailable";}});
+</script>
+</body>
+</html>
