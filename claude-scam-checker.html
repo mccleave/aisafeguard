@@ -1,659 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta
-  http-equiv="Content-Security-Policy"
-  content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
->
-
-<title>Claude Scam Checker | AI SAFEGUARD</title>
-
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Claude Scam Checker (experimental)</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: system-ui, Arial, sans-serif;
-    background: #edf3f9;
-    color: #16243b;
-    line-height: 1.5;
-}
-
-main {
-    max-width: 760px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-}
-
-h1 {
-    color: #102c50;
-}
-
-textarea {
-    display: block;
-    width: 100%;
-    min-height: 160px;
-    padding: 12px;
-    font: inherit;
-    border: 2px solid #a9bdd2;
-    border-radius: 8px;
-    resize: vertical;
-}
-
-button {
-    font: inherit;
-    font-weight: bold;
-    padding: 12px 20px;
-    margin: 10px 8px 0 0;
-    cursor: pointer;
-    border-radius: 7px;
-    border: 1px solid #1463b4;
-    background: #1463b4;
-    color: white;
-}
-
-button.secondary {
-    background: white;
-    color: #1463b4;
-}
-
-button:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid #e5a500;
-    outline-offset: 2px;
-}
-
-#result {
-    border-left: 8px solid #567;
-    padding: 15px;
-    margin-top: 20px;
-    background: #f1f4f8;
-}
-
-#result.high {
-    border-color: #a11;
-    background: #ffe6e5;
-}
-
-#result.care {
-    border-color: #a60;
-    background: #fff2cc;
-}
-
-#result.unknown {
-    border-color: #567;
-    background: #f1f4f8;
-}
-
-.notice {
-    margin-top: 25px;
-    padding: 15px;
-    background: #fff7dc;
-    border-left: 5px solid #db9d16;
-}
-
-.muted {
-    color: #4e6074;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-@media (max-width: 500px) {
-    main {
-        padding: 16px;
-    }
-
-    button {
-        width: 100%;
-    }
-}
+body{font-family:system-ui,Arial,sans-serif;background:#edf3f9;color:#16243b;margin:0;padding:16px;line-height:1.5}
+main{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:12px}
+textarea{box-sizing:border-box;width:100%;min-height:150px;font:inherit;padding:10px}
+button{font:inherit;font-weight:bold;padding:10px 18px;margin:8px 8px 0 0}
+#result{border-left:8px solid #567;padding:4px 14px;margin-top:18px;background:#f1f4f8}
+#result.high{border-color:#a11;background:#ffe6e5}#result.care{border-color:#a60;background:#fff2cc}
 </style>
 </head>
-
 <body>
 <main>
-
 <h1>Claude Scam Checker</h1>
-
-<p>
-<strong>AI SAFEGUARD Collaborative Initiative</strong>
-</p>
-
-<p>
-Experimental independent fraud-awareness prototype,
-Version 1.2.
-</p>
-
-<p>
-This checker uses written detection rules, not a live
-AI model. It may miss scams or incorrectly flag
-genuine messages.
-</p>
-
-<label for="msg">
-<strong>Paste a message or describe a suspicious call:</strong>
-</label>
-
-<textarea
-    id="msg"
-    maxlength="2000"
-    placeholder="Enter a suspicious message here."
-></textarea>
-
-<p id="counter" class="muted">
-0 / 2000 characters
-</p>
-
-<button type="button" id="go">
-Check Message
-</button>
-
-<button type="button" id="clear" class="secondary">
-Clear
-</button>
-
-<div id="result" role="status" aria-live="polite" hidden>
-
-    <h2 id="verdict"></h2>
-
-    <h3>Reasons for this assessment</h3>
-    <ul id="why"></ul>
-
-    <h3>Recommended action</h3>
-    <p id="next"></p>
-
-    <p class="muted">
-        Detection method: Local rule-based analysis
-    </p>
-
-</div>
-
-<section class="notice">
-
-<h2>Important Safety Information</h2>
-
-<p>
-This checker cannot confirm that any message is safe.
-</p>
-
-<p>
-It is experimental, unvalidated and not production-ready.
-</p>
-
-<p>
-Do not enter passwords, bank details, authentication
-codes or private information.
-</p>
-
-<p>
-Messages are analysed locally in this browser.
-This page does not send or save entered messages.
-</p>
-
-<p>
-Always verify unexpected requests using contact
-details obtained independently.
-</p>
-
-</section>
-
+<p><strong>Experimental.</strong> It uses written rules, not AI, and it will miss scams. It cannot tell you that a message is safe. Your message is not sent or saved by this page.</p>
+<label for="msg"><strong>Paste the message, or describe the call (English only)</strong></label>
+<textarea id="msg" maxlength="2000"></textarea>
+<button type="button" id="go">Check</button><button type="button" id="clear">Clear</button>
+<div id="result" role="status" hidden><h2 id="verdict"></h2><ul id="why"></ul><p id="next"></p></div>
 </main>
-
 <script>
 "use strict";
+const OFFICIAL=["gov.uk","nhs.uk","royalmail.com","evri.com","dpd.co.uk","netflix.com","amazon.co.uk","amazon.com","paypal.com","apple.com","microsoft.com","hsbc.co.uk","barclays.co.uk","lloydsbank.com","natwest.com","santander.co.uk"];
+const BRANDS=/royalmail|evri|dpd|netflix|amazon|paypal|apple|microsoft|hsbc|barclays|lloyds|natwest|santander|hmrc|dvla|gov|nhs/;
+const NEGATED=/\b(never|do not|don't|will not|won't|no need to|nothing to|no)\b/;
 
-/*
- AI SAFEGUARD
- Claude Scam Checker
- Corrected Development Version 1.2
-
- Experimental rule-based detection.
-
- No external API calls.
- No message storage.
- No trained AI model.
-
- Scores are heuristic indicators,
- not probabilities of fraud.
-*/
-
-const OFFICIAL = [
-    "gov.uk",
-    "nhs.uk",
-    "royalmail.com",
-    "evri.com",
-    "dpd.co.uk",
-    "netflix.com",
-    "amazon.co.uk",
-    "amazon.com",
-    "paypal.com",
-    "apple.com",
-    "microsoft.com",
-    "hsbc.co.uk",
-    "barclays.co.uk",
-    "lloydsbank.com",
-    "natwest.com",
-    "santander.co.uk"
+/* [id, points, explanation, pattern, can a "never/do not" cancel it?] */
+const RULES=[
+["money",3,"Asks you to send or pay money",/\b(send|transfer|move|pay|lend|deposit|withdraw)\b.{0,50}(£\s?\d|\$\s?\d|\b(money|funds|savings|fees?|fine|charge|balance|deposit|amount|it today)\b)/,true],
+["secret",5,"Asks for a code, password or bank or card details",/\b(read|send|tell|give|reply|enter|confirm|share|provide|update|verify|forward|text)\w*\b.{0,50}\b(codes?|passwords?|passcodes?|pin|otp|(card|bank|account|payment|billing|security) (details|numbers?|info\w*))\b/,true],
+["safe",6,"A 'safe account' request. Treat this as a scam",/\b(safe|secure|holding) account\b/,true],
+["remote",5,"Asks you to give someone access to your device",/\b(anydesk|teamviewer|quicksupport|remote (access|desktop|support))\b/,true],
+["gift",4,"Asks for gift cards or cryptocurrency",/\b(buy|send|pay|purchase|get|transfer|invest)\w*\b.{0,50}\b(gift ?cards?|vouchers?|bitcoin|crypto\w*|usdt)\b/,true],
+["newnum",4,"A relative or friend claiming a new number",/\b(mum|mom|dad|nan|grandad|grandma)\b.{0,120}\b(new (number|phone)|broke(n)? my phone|lost my phone|dropped my phone)|\b(new (number|phone)|lost my phone|dropped my phone)\b.{0,120}\b(mum|mom|dad)\b/,false],
+["secrecy",3,"Asks you to keep it secret",/\b(don't|do not) tell (anyone|anybody|your|the bank)|keep (this|it) (secret|between us|confidential)/,false],
+["bait",2,"Offers a prize, refund or unexpected money",/\b(you('ve| have)? won|winner|prize|refund|rebate|you are owed|compensation|guaranteed (returns?|profits?)|claim (your|it|at|now))\b/,false],
+["threat",2,"Warns of a problem or penalty",/\b(suspend\w*|locked|blocked|compromised|unusual activity|fraudulent activity|arrest|legal action|warrant|penalty|overdue|unpaid|outstanding|expire[sd]?|cancell?ed|virus|missed (you|your)|redeliver\w*|reschedule|held)\b/,false],
+["urgent",1,"Presses you to act quickly",/\b(urgent\w*|immediately|right now|today|act now|within \d+ (hours?|minutes?)|final (notice|warning)|as soon as possible|asap)\b/,false],
+["click",1,"Asks you to follow a link, call or reply",/\b(click|tap|follow (the|this) link|visit|call (us|this|\w+ support)|call (on )?0\d|reply (yes|now|with))\b/,true]
 ];
 
-const BRANDS =
-/royalmail|evri|dpd|netflix|amazon|paypal|apple|microsoft|hsbc|barclays|lloyds|natwest|santander|hmrc|dvla|gov|nhs/;
-
-const RULES = [
-
-{
-    id: "money",
-    points: 3,
-    why: "Requests money or a financial transfer",
-    pattern: /\b(send|transfer|move|pay|lend|deposit|withdraw)\b.{0,50}(£\s?\d+|\$\s?\d+|\b(money|funds|savings|fee|fees|fine|charge|balance|amount)\b)/i
-},
-
-{
-    id: "secret",
-    points: 5,
-    why: "Requests passwords, codes or financial details",
-    pattern: /\b(read|send|tell|give|reply|enter|confirm|share|provide|update|verify|forward)\b.{0,50}\b(code|codes|password|passwords|passcode|pin|otp|bank details|card details|account details)\b/i
-},
-
-{
-    id: "safe",
-    points: 6,
-    why: "Mentions a supposedly safe account",
-    pattern: /\b(safe|secure|holding)\s+account\b/i
-},
-
-{
-    id: "remote",
-    points: 5,
-    why: "References remote-access software or device access",
-    pattern: /\b(anydesk|teamviewer|quicksupport|remote access|remote desktop|remote support)\b/i
-},
-
-{
-    id: "gift",
-    points: 4,
-    why: "Requests gift cards or cryptocurrency",
-    pattern: /\b(buy|send|pay|purchase|get|transfer|invest)\b.{0,50}\b(gift cards?|vouchers?|bitcoin|crypto|cryptocurrency|usdt)\b/i
-},
-
-{
-    id: "family",
-    points: 4,
-    why: "Possible family impersonation or new-number request",
-    pattern: /\b(mum|mom|dad|nan|grandad|grandma)\b.{0,120}\b(new number|new phone|lost my phone|broke my phone|dropped my phone)\b|\b(new number|new phone|lost my phone)\b.{0,120}\b(mum|mom|dad)\b/i
-},
-
-{
-    id: "secrecy",
-    points: 3,
-    why: "Requests secrecy",
-    pattern: /\b(don't tell anyone|do not tell anyone|keep this secret|keep it secret|between us)\b/i
-},
-
-{
-    id: "bait",
-    points: 2,
-    why: "Offers a prize, refund or unexpected reward",
-    pattern: /\b(winner|prize|refund|rebate|you are owed|compensation|lottery|claim your prize|claim your refund)\b/i
-},
-
-{
-    id: "threat",
-    points: 2,
-    why: "Claims an account problem, penalty or urgent issue",
-    pattern: /\b(suspended|locked|blocked|compromised|unusual activity|fraudulent activity|arrest|legal action|warrant|penalty|overdue|unpaid|outstanding|expired|virus|redelivery|reschedule|held)\b/i
-},
-
-{
-    id: "urgent",
-    points: 1,
-    why: "Uses urgency or time pressure",
-    pattern: /\b(urgent|immediately|right now|today|act now|final warning|as soon as possible|asap)\b/i
-},
-
-{
-    id: "click",
-    points: 1,
-    why: "Requests interaction with a link or contact method",
-    pattern: /\b(click|tap|follow the link|visit|call us|reply now|reply yes)\b/i
+function links(text){
+  const re=/(?<![@\w.-])(https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,}|\d{1,3}(?:\.\d{1,3}){3})(?![\w-])(\/\S*)?/g;
+  const out=[];let m;
+  while((m=re.exec(text))){
+    const host=m[2];
+    const official=OFFICIAL.some(d=>host===d||host.endsWith("."+d));
+    const odd=/^\d|xn--|^(bit\.ly|tinyurl\.com|t\.co|is\.gd|cutt\.ly)$|\.(top|xyz|info|click|icu|shop|live|vip|zip)$/.test(host);
+    out.push({host,official,odd,imitates:!official&&BRANDS.test(host)});
+  }
+  return out;
 }
 
-];
-
-/*
- Website address detection.
-
- A listed domain is not proof that a message
- is genuine. A scammer can mention a real domain.
-*/
-
-function findLinks(text) {
-
-    const pattern =
-    /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/[^\s]*)?/gi;
-
-    const results = [];
-    let match;
-
-    while ((match = pattern.exec(text)) !== null) {
-
-        const host = match[1].toLowerCase();
-
-        const official = OFFICIAL.some(domain =>
-            host === domain ||
-            host.endsWith("." + domain)
-        );
-
-        const unusual =
-        /^(bit\.ly|tinyurl\.com|t\.co|is\.gd|cutt\.ly)$|\.(top|xyz|info|click|icu|shop|live|vip|zip)$/.test(host);
-
-        const imitates =
-            !official && BRANDS.test(host);
-
-        results.push({
-            host,
-            official,
-            unusual,
-            imitates
-        });
+function check(raw){
+  const text=raw.normalize("NFKC").toLowerCase().replace(/[\u200b-\u200f\u2060\ufeff]/g,"").replace(/[’‘]/g,"'");
+  /* split into clauses, keeping web addresses whole */
+  const clauses=text.split(/[!?;\n]+|[.,](?=\s|$)|\b(?:but|however|instead)\b/);
+  const found=new Map(); let disclaimer=false;
+  for(const c of clauses){
+    for(const [id,pts,why,re,cancel] of RULES){
+      const m=re.exec(c); if(!m) continue;
+      if(cancel&&NEGATED.test(c.slice(0,m.index+m[1]?.length||m.index))){ if(id==="secret"||id==="money") disclaimer=true; continue; }
+      found.set(id,[pts,why]);
     }
-
-    return results;
+  }
+  const l=links(text);
+  if(l.some(x=>x.imitates)) found.set("fake",[5,"A web address uses an organisation's name but is not an address on this checker's official list"]);
+  else if(l.some(x=>x.odd)) found.set("odd",[3,"The web address is shortened or unusual, so you cannot see where it really goes"]);
+  else if(l.some(x=>!x.official)) found.set("link",[1,"Contains a web address this checker does not recognise"]);
+  if(disclaimer&&found.has("secret")) found.set("contra",[2,"Says one thing about security and then asks for the opposite"]);
+  const has=k=>found.has(k), anyLink=has("fake")||has("odd")||has("link");
+  if((has("bait")||has("threat"))&&(anyLink||has("click"))) found.set("combo",[2,"Combines a worry or reward with a request to respond"]);
+  const score=[...found.values()].reduce((n,v)=>n+v[0],0);
+  return {level:score>=5?"high":score>=2?"care":"unknown",score,why:[...found.values()].map(v=>v[1])};
 }
 
-/*
- Limited negative-statement handling.
-
- Negation is checked within the same clause.
- This is not full language understanding.
-*/
-
-function isNegated(clause, matchIndex) {
-
-    const before = clause.slice(
-        Math.max(0, matchIndex - 45),
-        matchIndex
-    );
-
-    return /\b(never|do not|don't|will not|won't|no need to|nothing to)\b/i.test(before);
+if(typeof document!=="undefined"){
+  const $=id=>document.getElementById(id);
+  const VIEW={
+    high:["Stop: strong warning signs","Do not pay, click, reply or share anything. Contact the organisation or person using a number you already trust. If you have already paid or shared bank details, call your bank now."],
+    care:["Be careful: some warning signs","Check with the organisation or person using contact details you already trust, not ones in the message."],
+    unknown:["Cannot tell","No strong pattern was found. This does NOT mean the message is safe. Check anything unexpected independently."]};
+  const reset=()=>$("result").hidden=true;
+  $("msg").addEventListener("input",reset);
+  $("clear").addEventListener("click",()=>{$("msg").value="";reset();$("msg").focus();});
+  $("go").addEventListener("click",()=>{
+    const t=$("msg").value.trim(), box=$("result"); box.hidden=false; $("why").replaceChildren();
+    if(!t){box.className="";$("verdict").textContent="Nothing to check";$("next").textContent="Please enter a message.";return;}
+    const r=check(t); box.className=r.level; $("verdict").textContent=VIEW[r.level][0]; $("next").textContent=VIEW[r.level][1];
+    for(const w of r.why){const li=document.createElement("li");li.textContent=w;$("why").appendChild(li);}
+  });
 }
-
-/*
- Main assessment.
-*/
-
-function checkMessage(raw) {
-
-    const text = raw
-        .normalize("NFKC")
-        .toLowerCase()
-        .replace(/[\u200b-\u200f\u2060\ufeff]/g, "")
-        .replace(/[’‘]/g, "'");
-
-    /*
-     Corrected, valid JavaScript clause splitting.
-
-     Separates at sentence-ending punctuation,
-     semicolons, newlines and contrast words.
-    */
-
-    const clauses = text.split(
-        /?=\s|$|\b(?:but|however|instead)\b/
-    );
-
-    const findings = new Map();
-
-    for (const clause of clauses) {
-
-        for (const rule of RULES) {
-
-            const match = rule.pattern.exec(clause);
-
-            if (!match) {
-                continue;
-            }
-
-            if (
-                ["money", "secret", "safe", "gift"].includes(rule.id) &&
-                isNegated(clause, match.index)
-            ) {
-                continue;
-            }
-
-            findings.set(
-                rule.id,
-                [rule.points, rule.why]
-            );
-        }
-    }
-
-    /*
-     Examine website addresses.
-    */
-
-    const links = findLinks(text);
-
-    if (links.some(link => link.imitates)) {
-
-        findings.set(
-            "fake",
-            [
-                5,
-                "Website address resembles a recognised organisation but is not on the reference list"
-            ]
-        );
-
-    } else if (links.some(link => link.unusual)) {
-
-        findings.set(
-            "unusual",
-            [
-                3,
-                "Website address uses an unusual or shortened domain"
-            ]
-        );
-
-    } else if (links.some(link => !link.official)) {
-
-        findings.set(
-            "unknownlink",
-            [
-                1,
-                "Website address is not recognised by this checker"
-            ]
-        );
-    }
-
-    /*
-     Combined warning patterns.
-    */
-
-    const has = id => findings.has(id);
-
-    const hasLink =
-        has("fake") ||
-        has("unusual") ||
-        has("unknownlink");
-
-    if (
-        (has("bait") || has("threat")) &&
-        (hasLink || has("click"))
-    ) {
-
-        findings.set(
-            "combination",
-            [
-                2,
-                "Combines a problem or reward with a request to respond"
-            ]
-        );
-    }
-
-    /*
-     Calculate heuristic warning score.
-    */
-
-    const score = [...findings.values()]
-        .reduce(
-            (total, value) => total + value[0],
-            0
-        );
-
-    let level = "unknown";
-
-    if (score >= 5) {
-        level = "high";
-    } else if (score >= 2) {
-        level = "care";
-    }
-
-    return {
-        level,
-        score,
-        reasons: [...findings.values()]
-            .map(value => value[1])
-    };
-}
-
-/*
- User interface.
-*/
-
-const $ = id => document.getElementById(id);
-
-const messageBox = $("msg");
-const resultBox = $("result");
-
-const VIEW = {
-
-    high: [
-        "Stop: strong warning signs",
-        "Do not pay, click, reply or share information. Verify the request using independently obtained contact details. If money or banking information has already been disclosed, contact your bank promptly."
-    ],
-
-    care: [
-        "Be careful: some warning signs",
-        "Check independently with the organisation or person concerned. Do not rely on contact details supplied in the suspicious message."
-    ],
-
-    unknown: [
-        "Cannot confirm safety",
-        "No strong warning pattern was found. This does not mean the message is safe. Verify unexpected requests independently."
-    ]
-
-};
-
-/*
- Reset results when the message changes.
-*/
-
-function resetResults() {
-    resultBox.hidden = true;
-}
-
-messageBox.addEventListener(
-    "input",
-    function() {
-
-        $("counter").textContent =
-            messageBox.value.length +
-            " / 2000 characters";
-
-        resetResults();
-    }
-);
-
-/*
- Clear button.
-*/
-
-$("clear").addEventListener(
-    "click",
-    function() {
-
-        messageBox.value = "";
-
-        $("counter").textContent =
-            "0 / 2000 characters";
-
-        resetResults();
-
-        messageBox.focus();
-    }
-);
-
-/*
- Check button.
-*/
-
-$("go").addEventListener(
-    "click",
-    function() {
-
-        const text = messageBox.value.trim();
-
-        $("why").replaceChildren();
-
-        resultBox.hidden = false;
-
-        if (!text) {
-
-            resultBox.className = "unknown";
-
-            $("verdict").textContent =
-                "Nothing to check";
-
-            $("next").textContent =
-                "Please enter a message.";
-
-            return;
-        }
-
-        const result = checkMessage(text);
-
-        resultBox.className = result.level;
-
-        $("verdict").textContent =
-            VIEW[result.level][0];
-
-        $("next").textContent =
-            VIEW[result.level][1];
-
-        if (result.reasons.length === 0) {
-
-            const item = document.createElement("li");
-
-            item.textContent =
-                "No listed warning patterns matched.";
-
-            $("why").appendChild(item);
-
-        } else {
-
-            for (const reason of result.reasons) {
-
-                const item =
-                    document.createElement("li");
-
-                item.textContent = reason;
-
-                $("why").appendChild(item);
-            }
-        }
-    }
-);
-
+if(typeof module!=="undefined") module.exports={check};
 </script>
-
 </body>
 </html>
