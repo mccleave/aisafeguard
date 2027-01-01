@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Scam Checker — Client-Side Fraud &amp; Phishing Analyzer</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --safe-bg: #ecfdf5;
+      --safe-text: #065f46;
+      --safe-border: #6ee7b7;
+      --low-bg: #eff6ff;
+      --low-text: #1e40af;
+      --low-border: #93c5fd;
+      --med-bg: #fffbeb;
+      --med-text: #92400e;
+      --med-border: #fcd34d;
+      --high-bg: #fef2f2;
+      --high-text: #991b1b;
+      --high-border: #fca5a5;
+      --crit-bg: #450a0a;
+      --crit-text: #fef2f2;
+      --crit-border: #dc2626;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: #dbeafe;
+      font-size: 0.98rem;
+    }
+
+    .privacy-badge {
+      display: inline-block;
+      margin-top: 0.85rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f0f9ff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto 3rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    .card h3 {
+      margin: 1rem 0 0.45rem 0;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    @media (max-width: 680px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #e5e7eb;
+      align-items: center;
+    }
+
+    .samples span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 0.2rem;
+    }
+
+    .btn-sample {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-sample:hover {
+      background: #dbeafe;
+    }
+
+    #results {
+      display: none;
+    }
+
+    .verdict-banner {
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .verdict-safe {
+      background: var(--safe-bg);
+      color: var(--safe-text);
+      border-color: var(--safe-border);
+    }
+
+    .verdict-low {
+      background: var(--low-bg);
+      color: var(--low-text);
+      border-color: var(--low-border);
+    }
+
+    .verdict-medium {
+      background: var(--med-bg);
+      color: var(--med-text);
+      border-color: var(--med-border);
+    }
+
+    .verdict-high {
+      background: var(--high-bg);
+      color: var(--high-text);
+      border-color: var(--high-border);
+    }
+
+    .verdict-critical {
+      background: var(--crit-bg);
+      color: var(--crit-text);
+      border-color: var(--crit-border);
+    }
+
+    .verdict-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 0.2rem 0;
+    }
+
+    .score-pill {
+      font-size: 1.45rem;
+      font-weight: 800;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #111827;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .flag-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .flag-item {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-alt);
+    }
+
+    .flag-high { border-left-color: #dc2626; }
+    .flag-medium { border-left-color: #d97706; }
+    .flag-low { border-left-color: #2563eb; }
+
+    .flag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .flag-pts {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #1f2937;
+      white-space: nowrap;
+    }
+
+    .flag-desc {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .evidence-chip {
+      display: inline-block;
+      margin: 0.35rem 0.3rem 0 0;
+      padding: 0.15rem 0.45rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    .advice-list {
+      margin: 0.4rem 0 0 1.2rem;
+      padding: 0;
+      font-size: 0.92rem;
+    }
+
+    .advice-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .notice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .notice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notice-box {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .notice-box h3 {
+      margin-top: 0;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .notice-box ul {
+      margin: 0.4rem 0 0 1.15rem;
+      padding: 0;
+    }
+
+    .notice-box li {
+      margin-bottom: 0.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem 1rem 2.25rem 1rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gemini Scam Checker</h1>
+    <p>An independent, rule-based fraud and phishing analysis tool. Paste a suspicious message, email, SMS, or web link to inspect common scam indicators.</p>
+    <div class="privacy-badge">100% Local Processing &bull; Zero Network Calls &bull; Nothing Stored</div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">Analyze a Message, Sender, or Link</h2>
+
+      <div class="field-grid">
+        <div>
+          <label for="senderInput">Sender (optional email, phone, or handle)</label>
+          <input type="text" id="senderInput" placeholder="e.g., alerts@secure-bank-verify.xyz or +44 7700 900077" autocomplete="off" />
+        </div>
+        <div>
+          <label for="channelInput">Channel (optional)</label>
+          <select id="channelInput">
+            <option value="general">Auto / General Message</option>
+            <option value="email">Email</option>
+            <option value="sms">SMS / WhatsApp / Text</option>
+            <option value="phone">Phone Call Transcript</option>
+            <option value="social">Social Media DM / Listing</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="messageInput">Message Content or URL</label>
+        <textarea id="messageInput" placeholder="Paste the suspicious email, text message, DM, or URL here. Do NOT enter your real passwords, PINs, or card numbers."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="analyzeBtn">Analyze for Scam Indicators</button>
+        <button type="button" class="btn-secondary" id="clearBtn">Clear All</button>
+      </div>
+
+      <div class="samples" aria-label="Load test examples">
+        <span>Test samples:</span>
+        <button type="button" class="btn-sample" data-sample="bank">Bank Phishing SMS</button>
+        <button type="button" class="btn-sample" data-sample="crypto">Crypto / Investment</button>
+        <button type="button" class="btn-sample" data-sample="parcel">Parcel Delivery Fee</button>
+        <button type="button" class="btn-sample" data-sample="job">Remote Job / Gift Card</button>
+        <button type="button" class="btn-sample" data-sample="benign">Benign Message</button>
+      </div>
+    </section>
+
+    <section class="card" id="results" aria-live="polite">
+      <div class="verdict-banner" id="verdictBanner">
+        <div>
+          <h2 class="verdict-title" id="verdictTitle">Risk Assessment</h2>
+          <p id="verdictSummary" style="margin:0; font-size:0.94rem;"></p>
+        </div>
+        <div class="score-pill" id="scorePill">0 / 100</div>
+      </div>
+
+      <div class="meter-track" aria-hidden="true">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+
+      <h3>Detected Risk Indicators (<span id="flagCount">0</span>)</h3>
+      <ul class="flag-list" id="flagList"></ul>
+
+      <h3>Recommended Safety Actions</h3>
+      <ul class="advice-list" id="adviceList"></ul>
+
+      <div class="actions" style="margin-top:1.15rem;">
+        <button type="button" class="btn-secondary" id="copyReportBtn">Copy Text Report</button>
+        <span id="copyStatus" style="font-size:0.85rem; color:var(--muted);"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Privacy Safeguards &amp; Honest Limitations</h2>
+      <div class="notice-grid">
+        <div class="notice-box">
+          <h3>Privacy Safeguards</h3>
+          <ul>
+            <li><strong>Zero server transmission:</strong> All analysis runs strictly in your browser using local JavaScript.</li>
+            <li><strong>No cookies or storage:</strong> This tool does not use <code>localStorage</code>, <code>sessionStorage</code>, analytics, or external APIs.</li>
+            <li><strong>No auto-fetching of links:</strong> URLs pasted here are parsed as plain text only&mdash;never visited or resolved.</li>
+            <li><strong>Do not paste secrets:</strong> Remove real passwords, one-time codes (OTPs), or card details before analyzing.</li>
+          </ul>
+        </div>
+        <div class="notice-box">
+          <h3>Honest Limitations</h3>
+          <ul>
+            <li><strong>Heuristic, not definitive:</strong> A low score does <em>not</em> guarantee a message is safe, and a high score is not legal proof of fraud.</li>
+            <li><strong>No live threat intelligence:</strong> Because it operates offline, it cannot check real-time domain reputation, blocklists, or WHOIS age.</li>
+            <li><strong>Sophisticated social engineering:</strong> Well-written spear-phishing, cloned voices, and compromised real accounts can bypass keyword/URL rules.</li>
+            <li><strong>False positives possible:</strong> Legitimate urgent alerts (e.g., genuine bank fraud texts) may trigger urgency rules&mdash;always verify directly via official apps or phone numbers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>gemini-scam-checker.html</strong> &mdash; Standalone client-side tool. If you believe you have lost money or shared financial details, contact your bank immediately using the number on the back of your card and report the incident to your national cybercrime center (e.g., Action Fraud in the UK, IC3/FTC in the US).
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SAMPLES = {
+        bank: {
+          sender: "alerts@hsbc-security-verify-uk.xyz",
+          channel: "sms",
+          text: "URGENT: Unusual login detected on your account. Your access has been suspended immediately. Verify your identity and enter your 6-digit OTP within 2 hours to avoid permanent closure: http://198.51.100.42/login-verify"
+        },
+        crypto: {
+          sender: "mentor_alex_vip",
+          channel: "social",
+          text: "Guaranteed 300% returns in 7 days! Our AI crypto trading platform has zero risk. Double your Bitcoin or USDT deposit today. Limited time offer - send to our wallet before midnight and move this chat to Telegram."
+        },
+        parcel: {
+          sender: "+44 7700 900123",
+          channel: "sms",
+          text: "Royal Mail: We could not deliver your parcel due to an unpaid customs fee of £2.99. Reschedule delivery immediately here: https://bit.ly/3xFakeLink"
+        },
+        job: {
+          sender: "hr.department@gmail.com",
+          channel: "email",
+          text: "Congratulations! You are hired for a remote data entry job paying £400/day with no experience required. To activate your equipment, please buy £200 in Apple gift cards and email us the codes ASAP. Kindly keep this confidential."
+        },
+        benign: {
+          sender: "sarah@example.org",
+          channel: "email",
+          text: "Hi, just confirming we are still on for coffee on Thursday at 10:30 AM near the station. Let me know if you need to move it. Best, Sarah."
+        }
+      };
+
+      const SUSPICIOUS_TLDS = [
+        "xyz", "top", "click", "link", "info", "loan", "win", "vip", "shop",
+        "icu", "rest", "cfd", "sbs", "buzz", "gq", "ml", "tk", "cf", "ga", "work"
+      ];
+
+      const URL_SHORTENERS = [
+        "bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd",
+        "buff.ly", "cutt.ly", "rb.gy", "shorturl.at", "rebrand.ly", "tiny.cc"
+      ];
+
+      const FREE_EMAIL_DOMAINS = [
+        "gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "aol.com",
+        "icloud.com", "protonmail.com", "proton.me", "mail.com", "gmx.com"
+      ];
+
+      const BRAND_NAMES = [
+        "paypal", "apple", "amazon", "microsoft", "google", "netflix", "hmrc",
+        "royal mail", "dhl", "fedex", "ups", "evri", "dpd", "hsbc", "barclays",
+        "lloyds", "natwest", "santander", "halifax", "monzo", "chase", "wellsfargo",
+        "bank of america", "coinbase", "binance", "whatsapp", "irs"
+      ];
+
+      const TEXT_RULES = [
+        {
+          id: "urgency",
+          label: "Urgency, Fear, or Artificial Deadline",
+          weight: 18,
+          severity: "medium",
+          description: "Scammers create panic so you act before verifying the request.",
+          patterns: [
+            /\b(urgent|immediately|right away|act now|asap|final notice|final warning)\b/gi,
+            /\b(within \d+\s*(hours?|hrs?|minutes?|mins?|days?))\b/gi,
+            /\b(account (will be |has been )?(suspended|locked|closed|terminated|frozen|restricted))\b/gi,
+            /\b(legal action|arrest warrant|police|lawsuit|permanent closure|unpaid (fee|tax|balance))\b/gi
+          ]
+        },
+        {
+          id: "credentials",
+          label: "Request for Sensitive Credentials or Codes",
+          weight: 28,
+          severity: "high",
+          description: "Legitimate organizations rarely ask you to send passwords, PINs, or one-time codes (OTPs).",
+          patterns: [
+            /\b(one[- ]?time (passcode|password|code)|otp|6[- ]digit code|verification code|security code)\b/gi,
+            /\b(enter|confirm|verify|send|provide|share)\s+(your\s+)?(password|pin|passcode|ssn|social security|national insurance|card number|cvv|routing number|seed phrase|recovery phrase|private key)\b/gi,
+            /\b(verify your (identity|account|details|wallet|card))\b/gi
+          ]
+        },
+        {
+          id: "risky_payment",
+          label: "High-Risk or Irreversible Payment Method",
+          weight: 30,
+          severity: "high",
+          description: "Gift cards, crypto, and wire transfers are favored by scammers because they are nearly impossible to reverse.",
+          patterns: [
+            /\b(gift\s*cards?|apple\s*cards?|google\s*play\s*cards?|steam\s*cards?|itunes\s*cards?|razer\s*gold)\b/gi,
+            /\b(bitcoin|btc|ethereum|eth|usdt|tether|crypto(currency)?\s*(wallet|transfer|deposit|payment)?)\b/gi,
+            /\b(wire\s*transfer|western\s*union|moneygram|cash\s*app|zelle|venmo)\b/gi,
+            /\b(customs\s*fee|redelivery\s*fee|release\s*fee|processing\s*fee|clearance\s*fee|advance\s*fee)\b/gi
+          ]
+        },
+        {
+          id: "too_good",
+          label: "Too-Good-To-Be-True Promise / Investment Bait",
+          weight: 24,
+          severity: "high",
+          description: "Guaranteed profits, sudden windfalls, and unusually high pay for minimal work are classic fraud lures.",
+          patterns: [
+            /\b(guaranteed\s*(return|profit|income|win|roi))\b/gi,
+            /\b(double your\s*(money|bitcoin|btc|crypto|deposit|investment))\b/gi,
+            /\b(zero\s*risk|risk[- ]free|no\s*risk)\b/gi,
+            /\b(\d{2,4}%\s*(return|profit|roi|daily|weekly))\b/gi,
+            /\b(you('ve| have)\s*(won|been selected)|lottery|prize\s*winner|inheritance|unclaimed\s*funds)\b/gi,
+            /\b(no\s*experience\s*(required|needed)|easy\s*money|work\s*from\s*home.{0,25}\$?\u00a3?\d{3,})\b/gi
+          ]
+        },
+        {
+          id: "secrecy_channel",
+          label: "Secrecy or Moving Off-Platform",
+          weight: 16,
+          severity: "medium",
+          description: "Fraudsters push victims to private apps or ask for secrecy to avoid platform protections and warnings.",
+          patterns: [
+            /\b(keep\s*(this|it)\s*(confidential|secret|between us)|do not tell|don't tell anyone)\b/gi,
+            /\b(move\s*(this\s*)?(chat|conversation)|message me on|contact us on|reach out on)\s+(telegram|whatsapp|signal|hangouts)\b/gi,
+            /\b(telegram|whatsapp)\s*(group|channel|vip|mentor)\b/gi
+          ]
+        },
+        {
+          id: "remote_access",
+          label: "Remote Access or Software Install Request",
+          weight: 26,
+          severity: "high",
+          description: "Asking you to install remote-control tools is a major indicator of tech-support or banking scams.",
+          patterns: [
+            /\b(anydesk|teamviewer|ultraviewer|rustdesk|remote\s*access|screen\s*share|download\s*this\s*(app|file|apk))\b/gi
+          ]
+        },
+        {
+          id: "generic_greeting",
+          label: "Generic Greeting & Pressure Phrases",
+          weight: 8,
+          severity: "low",
+          description: "Bulk phishing often uses impersonal greetings or awkward pressure phrasing.",
+          patterns: [
+            /\b(dear\s+(customer|user|valued\s+member|sir\/madam|account\s+holder|client))\b/gi,
+            /\b(kindly\s+(verify|send|confirm|update|click|note|provide))\b/gi
+          ]
+        }
+      ];
+
+      const els = {
+        sender: document.getElementById("senderInput"),
+        channel: document.getElementById("channelInput"),
+        message: document.getElementById("messageInput"),
+        analyzeBtn: document.getElementById("analyzeBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+        results: document.getElementById("results"),
+        verdictBanner: document.getElementById("verdictBanner"),
+        verdictTitle: document.getElementById("verdictTitle"),
+        verdictSummary: document.getElementById("verdictSummary"),
+        scorePill: document.getElementById("scorePill"),
+        meterFill: document.getElementById("meterFill"),
+        flagCount: document.getElementById("flagCount"),
+        flagList: document.getElementById("flagList"),
+        adviceList: document.getElementById("adviceList"),
+        copyReportBtn: document.getElementById("copyReportBtn"),
+        copyStatus: document.getElementById("copyStatus")
+      };
+
+      let lastReportText = "";
+
+      function extractUrls(text) {
+        const regex = /https?:\/\/[^\s"'<>)\]]+|www\.[^\s"'<>)\]]+/gi;
+        const matches = text.match(regex) || [];
+        return [...new Set(matches.map(u => u.replace(/[.,;!?]+$/, "")))];
+      }
+
+      function uniqueMatches(text, patterns) {
+        const found = [];
+        for (const pattern of patterns) {
+          pattern.lastIndex = 0;
+          let match;
+          while ((match = pattern.exec(text)) !== null) {
+            const val = match[0].trim();
+            if (val && !found.some(f => f.toLowerCase() === val.toLowerCase())) {
+              found.push(val);
+            }
+            if (found.length >= 4) break;
+          }
+        }
+        return found;
+      }
+
+      function analyzeInput(sender, channel, message) {
+        const flags = [];
+        const combinedText = [sender, message].filter(Boolean).join("\n");
+        const lowerText = combinedText.toLowerCase();
+
+        for (const rule of TEXT_RULES) {
+          const matches = uniqueMatches(combinedText, rule.patterns);
+          if (matches.length > 0) {
+            const bonus = matches.length > 1 ? Math.min(8, (matches.length - 1) * 4) : 0;
+            flags.push({
+              label: rule.label,
+              points: rule.weight + bonus,
+              severity: rule.severity,
+              description: rule.description,
+              evidence: matches
+            });
+          }
+        }
+
+        const urls = extractUrls(message);
+        const urlIssues = {
+          ip: [],
+          shortener: [],
+          tld: [],
+          insecure: [],
+          atSign: [],
+          hyphensOrSub: [],
+          punycode: []
+        };
+
+        for (const rawUrl of urls) {
+          const normalized = rawUrl.toLowerCase().startsWith("www.") ? "http://" + rawUrl : rawUrl;
+          let parsed;
+          try {
+            parsed = new URL(normalized);
+          } catch (_) {
+            continue;
+          }
+
+          const host = parsed.hostname.toLowerCase();
+          const parts = host.split(".");
+          const tld = parts[parts.length - 1];
+
+          if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+            urlIssues.ip.push(rawUrl);
+          }
+          if (URL_SHORTENERS.some(s => host === s || host.endsWith("." + s))) {
+            urlIssues.shortener.push(rawUrl);
+          }
+          if (SUSPICIOUS_TLDS.includes(tld)) {
+            urlIssues.tld.push(host);
+          }
+          if (parsed.protocol === "http:") {
+            urlIssues.insecure.push(rawUrl);
+          }
+          if (rawUrl.includes("@")) {
+            urlIssues.atSign.push(rawUrl);
+          }
+          if (parts.length >= 4 || (host.match(/-/g) || []).length >= 3) {
+            urlIssues.hyphensOrSub.push(host);
+          }
+          if (host.includes("xn--")) {
+            urlIssues.punycode.push(host);
+          }
+        }
+
+        if (urlIssues.ip.length) {
+          flags.push({
+            label: "Link Uses a Raw IP Address",
+            points: 30,
+            severity: "high",
+            description: "Legitimate companies use domain names, not raw numeric IP addresses, for customer links.",
+            evidence: [...new Set(urlIssues.ip)]
+          });
+        }
+        if (urlIssues.punycode.length) {
+          flags.push({
+            label: "Internationalized / Lookalike Punycode Domain",
+            points: 28,
+            severity: "high",
+            description: "Domains starting with 'xn--' can disguise lookalike characters to mimic trusted brands.",
+            evidence: [...new Set(urlIssues.punycode)]
+          });
+        }
+        if (urlIssues.atSign.length) {
+          flags.push({
+            label: "Deceptive '@' Symbol Inside URL",
+            points: 25,
+            severity: "high",
+            description: "An '@' in a URL can hide the true destination website after the symbol.",
+            evidence: [...new Set(urlIssues.atSign)]
+          });
+        }
+        if (urlIssues.shortener.length) {
+          flags.push({
+            label: "Shortened Link Hides Destination",
+            points: 18,
+            severity: "medium",
+            description: "URL shorteners mask the real website address. Do not click unless you trust the sender.",
+            evidence: [...new Set(urlIssues.shortener)]
+          });
+        }
+        if (urlIssues.tld.length) {
+          flags.push({
+            label: "Higher-Risk Domain Ending (TLD)",
+            points: 16,
+            severity: "medium",
+            description: "This domain ending is frequently abused in phishing campaigns and temporary scam sites.",
+            evidence: [...new Set(urlIssues.tld)]
+          });
+        }
+        if (urlIssues.hyphensOrSub.length) {
+          flags.push({
+            label: "Overly Complex or Hyphenated Domain",
+            points: 12,
+            severity: "low",
+            description: "Scammers often stack hyphens or subdomains to make fake addresses look official.",
+            evidence: [...new Set(urlIssues.hyphensOrSub)]
+          });
+        }
+        if (urlIssues.insecure.length) {
+          flags.push({
+            label: "Unencrypted HTTP Link",
+            points: 10,
+            severity: "low",
+            description: "The link uses http:// instead of https://. Never enter logins or payment details on insecure sites.",
+            evidence: [...new Set(urlIssues.insecure)]
+          });
+        }
+
+        const senderClean = sender.trim().toLowerCase();
+        if (senderClean && senderClean.includes("@")) {
+          const emailDomain = senderClean.split("@").pop().replace(/[>\s]/g, "");
+          const tld = emailDomain.split(".").pop();
+
+          if (SUSPICIOUS_TLDS.includes(tld)) {
+            flags.push({
+              label: "Sender Uses a Higher-Risk Email Domain",
+              points: 16,
+              severity: "medium",
+              description: "The sender's domain ending is commonly associated with disposable or fraudulent accounts.",
+              evidence: [emailDomain]
+            });
+          }
+
+          const isFreeMail = FREE_EMAIL_DOMAINS.includes(emailDomain);
+          const mentionsBrand = BRAND_NAMES.find(b => lowerText.includes(b));
+          const looksOfficialSender = /\b(hr|admin|support|security|billing|noreply|helpdesk|bank|hmrc|tax|customs)\b/i.test(senderClean);
+
+          if (isFreeMail && (looksOfficialSender || mentionsBrand)) {
+            flags.push({
+              label: "Official Claim Sent From a Free Webmail Account",
+              points: 20,
+              severity: "high",
+              description: "Major companies, banks, and government agencies do not send official alerts from free personal email domains.",
+              evidence: [sender.trim()]
+            });
+          }
+        }
+
+        if (channel === "sms" && urls.length > 0 && flags.some(f => f.label.includes("Urgency"))) {
+          flags.push({
+            label: "SMS Phishing (Smishing) Pattern",
+            points: 12,
+            severity: "medium",
+            description: "An urgent text message containing a link is one of the most common smishing delivery methods.",
+            evidence: [urls[0]]
+          });
+        }
+
+        const capsWords = message.match(/\b[A-Z]{4,}\b/g) || [];
+        if (capsWords.length >= 3 || (message.match(/!/g) || []).length >= 3) {
+          flags.push({
+            label: "Excessive Capitalization or Exclamation Marks",
+            points: 6,
+            severity: "low",
+            description: "Overly dramatic punctuation is sometimes used to heighten stress or grab attention.",
+            evidence: capsWords.slice(0, 3)
+          });
+        }
+
+        const totalScore = Math.min(100, flags.reduce((sum, f) => sum + f.points, 0));
+
+        let level, bannerClass, meterColor, summary, advice;
+
+        if (totalScore >= 70) {
+          level = "Critical Risk — Likely Scam";
+          bannerClass = "verdict-critical";
+          meterColor = "#dc2626";
+          summary = "Multiple high-severity fraud indicators were detected. Treat this message as malicious until proven otherwise.";
+          advice = [
+            "Do NOT click any links, download attachments, or reply to the sender.",
+            "Do NOT share passwords, 6-digit codes, bank details, or buy gift cards/crypto.",
+            "Block the sender and report the message (e.g., forward spam texts to 7726 in the UK/US/Canada).",
+            "If you already clicked a link or paid money, contact your bank immediately using the official number on your card."
+          ];
+        } else if (totalScore >= 45) {
+          level = "High Risk — Strong Scam Indicators";
+          bannerClass = "verdict-high";
+          meterColor = "#ea580c";
+          summary = "Several suspicious signals commonly used in phishing or fraud were found.";
+          advice = [
+            "Pause and do not act on any deadline or threat in the message.",
+            "Verify independently by opening the company's official app or typing its known web address manually.",
+            "Never call phone numbers or use links provided directly inside a suspicious message.",
+            "Report the message if it impersonates a known organization."
+          ];
+        } else if (totalScore >= 20) {
+          level = "Medium Risk — Proceed With Caution";
+          bannerClass = "verdict-medium";
+          meterColor = "#d97706";
+          summary = "Some warning signs were detected. This could be a scam or an overly urgent legitimate notice.";
+          advice = [
+            "Confirm the sender's identity using a separate, trusted contact method.",
+            "Avoid sharing personal or financial information until you have verified the request.",
+            "Inspect any web links carefully before clicking."
+          ];
+        } else if (totalScore > 0) {
+          level = "Low Risk — Minor Indicators";
+          bannerClass = "verdict-low";
+          meterColor = "#2563eb";
+          summary = "Only minor signals were found. Still apply normal caution if the sender is unexpected.";
+          advice = [
+            "Verify unexpected requests for money or personal info directly with the sender.",
+            "Remember that subtle scams can still pass basic rule checks."
+          ];
+        } else {
+          level = "No Obvious Indicators Found";
+          bannerClass = "verdict-safe";
+          meterColor = "#059669";
+          summary = "No common scam keywords or suspicious URL patterns were matched. This does not guarantee the message is safe.";
+          advice = [
+            "If the message feels unusual or asks for money/data, verify it through a trusted channel.",
+            "Watch out for sophisticated impersonation from compromised real accounts."
+          ];
+        }
+
+        flags.sort((a, b) => b.points - a.points);
+
+        return { totalScore, level, bannerClass, meterColor, summary, flags, advice };
+      }
+
+      function renderResults(res) {
+        els.results.style.display = "block";
+        els.verdictBanner.className = "verdict-banner " + res.bannerClass;
+        els.verdictTitle.textContent = res.level;
+        els.verdictSummary.textContent = res.summary;
+        els.scorePill.textContent = res.totalScore + " / 100";
+        els.meterFill.style.width = Math.max(4, res.totalScore) + "%";
+        els.meterFill.style.backgroundColor = res.meterColor;
+        els.flagCount.textContent = String(res.flags.length);
+
+        els.flagList.innerHTML = "";
+        if (res.flags.length === 0) {
+          const li = document.createElement("li");
+          li.className = "flag-item";
+          li.textContent = "No specific rule-based risk indicators matched this input.";
+          els.flagList.appendChild(li);
+        } else {
+          for (const flag of res.flags) {
+            const li = document.createElement("li");
+            li.className = "flag-item flag-" + flag.severity;
+
+            const header = document.createElement("div");
+            header.className = "flag-header";
+
+            const titleSpan = document.createElement("span");
+            titleSpan.textContent = flag.label;
+
+            const ptsSpan = document.createElement("span");
+            ptsSpan.className = "flag-pts";
+            ptsSpan.textContent = "+" + flag.points + " risk pts";
+
+            header.appendChild(titleSpan);
+            header.appendChild(ptsSpan);
+            li.appendChild(header);
+
+            const desc = document.createElement("p");
+            desc.className = "flag-desc";
+            desc.textContent = flag.description;
+            li.appendChild(desc);
+
+            if (flag.evidence && flag.evidence.length > 0) {
+              const evWrap = document.createElement("div");
+              for (const ev of flag.evidence) {
+                const chip = document.createElement("span");
+                chip.className = "evidence-chip";
+                chip.textContent = ev;
+                evWrap.appendChild(chip);
+              }
+              li.appendChild(evWrap);
+            }
+
+            els.flagList.appendChild(li);
+          }
+        }
+
+        els.adviceList.innerHTML = "";
+        for (const item of res.advice) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          els.adviceList.appendChild(li);
+        }
+
+        lastReportText = [
+          "Gemini Scam Checker — Local Analysis Report",
+          "Risk Score: " + res.totalScore + "/100",
+          "Assessment: " + res.level,
+          "Summary: " + res.summary,
+          "",
+          "Detected Indicators (" + res.flags.length + "):",
+          ...res.flags.map(f => "- [+" + f.points + "] " + f.label + ": " + f.description),
+          "",
+          "Recommended Actions:",
+          ...res.advice.map(a => "- " + a),
+          "",
+          "Note: Heuristic, offline analysis only. Verify independently."
+        ].join("\n");
+
+        els.copyStatus.textContent = "";
+        els.results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      els.analyzeBtn.addEventListener("click", function () {
+        const sender = els.sender.value.trim();
+        const channel = els.channel.value;
+        const message = els.message.value.trim();
+
+        if (!sender && !message) {
+          els.message.focus();
+          return;
+        }
+
+        const result = analyzeInput(sender, channel, message);
+        renderResults(result);
+      });
+
+      els.clearBtn.addEventListener("click", function () {
+        els.sender.value = "";
+        els.message.value = "";
+        els.channel.value = "general";
+        els.results.style.display = "none";
+        els.copyStatus.textContent = "";
+        lastReportText = "";
+        els.message.focus();
+      });
+
+      document.querySelectorAll(".btn-sample").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-sample");
+          const s = SAMPLES[key];
+          if (!s) return;
+          els.sender.value = s.sender;
+          els.channel.value = s.channel;
+          els.message.value = s.text;
+          renderResults(analyzeInput(s.sender, s.channel, s.text));
+        });
+      });
+
+      els.copyReportBtn.addEventListener("click", function () {
+        if (!lastReportText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastReportText).then(function () {
+            els.copyStatus.textContent = "Report copied to clipboard.";
+          }).catch(function () {
+            els.copyStatus.textContent = "Unable to copy automatically.";
+          });
+        } else {
+          els.copyStatus.textContent = "Clipboard API unavailable in this browser.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
