@@ -4,33 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>AI SAFEGUARD | Scam Message Checker 2.0</title>
+<title>AI SAFEGUARD | Scam Checker 2.1</title>
 
 <style>
-:root {
-    font-family: system-ui, Arial, sans-serif;
-    color: #16243b;
-    background: #edf3f9;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf3f9;
+    color: #16243b;
 }
 
 header {
     background: #102c50;
     color: white;
-    padding: 28px 20px;
     text-align: center;
+    padding: 30px 15px;
 }
 
 header h1 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 32px;
 }
 
 header p {
@@ -40,16 +37,15 @@ header p {
 main {
     max-width: 850px;
     margin: 25px auto;
-    padding: 0 16px;
+    padding: 0 15px;
 }
 
 .card {
     background: white;
-    border: 1px solid #d2dfeb;
-    border-radius: 14px;
-    padding: 24px;
+    border-radius: 12px;
+    padding: 25px;
     margin-bottom: 20px;
-    box-shadow: 0 2px 8px #16395b0a;
+    border: 1px solid #d2dfeb;
 }
 
 h2 {
@@ -64,11 +60,11 @@ label {
 
 textarea {
     width: 100%;
-    min-height: 150px;
-    padding: 14px;
+    min-height: 160px;
+    padding: 15px;
+    font-size: 16px;
     border: 2px solid #a9bdd2;
     border-radius: 8px;
-    font: inherit;
     resize: vertical;
 }
 
@@ -83,11 +79,11 @@ button {
     color: white;
     border: none;
     border-radius: 8px;
-    padding: 12px 20px;
-    font: inherit;
+    padding: 13px 22px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 12px;
+    margin: 10px 8px 0 0;
 }
 
 button:hover {
@@ -105,9 +101,8 @@ button:hover {
 
 .badge {
     display: inline-block;
-    padding: 9px 15px;
-    border-radius: 30px;
-    background: #e5ebf2;
+    padding: 12px 18px;
+    border-radius: 25px;
     font-weight: bold;
 }
 
@@ -127,24 +122,22 @@ button:hover {
 }
 
 .notice {
-    border-left: 5px solid #db9d16;
     background: #fff7dc;
-    padding: 18px;
-    border-radius: 6px;
+    border-left: 5px solid #db9d16;
 }
 
 .muted {
     color: #4e6074;
-    font-size: 0.93rem;
+    font-size: 14px;
 }
 
 li {
-    margin-bottom: 9px;
+    margin-bottom: 10px;
 }
 
 footer {
     text-align: center;
-    padding: 24px;
+    padding: 25px;
     color: #4e6074;
 }
 
@@ -157,10 +150,6 @@ footer {
 }
 
 @media (max-width: 500px) {
-    header h1 {
-        font-size: 1.6rem;
-    }
-
     .card {
         padding: 18px;
     }
@@ -175,138 +164,128 @@ footer {
 <body>
 
 <header>
-    <h1>AI SAFEGUARD</h1>
-    <p>Scam Message Checker | Experimental Version 2.0</p>
-    <p>Helping people recognise suspicious digital messages</p>
+<h1>AI SAFEGUARD</h1>
+<p>Scam Message Checker | Version 2.1</p>
+<p>Experimental Digital Fraud Awareness System</p>
 </header>
 
 <main>
 
 <section class="card">
 
-    <h2>Check a Suspicious Message</h2>
+<h2>Check a Suspicious Message</h2>
 
-    <p>
-        Enter a suspicious text message, email or description
-        of a telephone call.
-    </p>
+<p>
+Paste a suspicious text message, email,
+or description of a telephone call.
+</p>
 
-    <p>
-        This experimental checker looks for common warning
-        patterns associated with online fraud.
-    </p>
+<label for="message">Message to examine</label>
 
-    <label for="message">
-        Message to examine
-    </label>
+<textarea
+id="message"
+maxlength="3000"
+placeholder="Example: Your parcel is held. Pay a fee at delivery-update.example to release it."
+></textarea>
 
-    <textarea
-        id="message"
-        maxlength="2000"
-        placeholder="Example: My parcel is held and I must pay a fee through a link.">
-    </textarea>
+<p id="count" class="muted">
+0 / 3000 characters
+</p>
 
-    <p class="muted" id="count">
-        0 / 2000 characters
-    </p>
+<button type="button" id="analyse">
+Analyse Message
+</button>
 
-    <button type="button" id="analyse">
-        Analyse Message
-    </button>
+<button type="button" id="clear" class="secondary">
+Clear
+</button>
 
-    <button type="button" class="secondary" id="clear">
-        Clear
-    </button>
-
-    <p id="error" role="alert"></p>
+<p id="error" role="alert"></p>
 
 </section>
 
 
 <section class="card" aria-live="polite">
 
-    <h2>Security Assessment</h2>
+<h2>Security Assessment</h2>
 
-    <span id="risk" class="badge unknown">
-        Not yet assessed
-    </span>
+<span id="risk" class="badge unknown">
+Not yet assessed
+</span>
 
-    <p id="summary">
-        No message has been analysed.
-    </p>
+<p id="summary">
+No message has been analysed.
+</p>
 
-    <div id="result" hidden>
+<div id="result" hidden>
 
-        <h3>Warning Signs Identified</h3>
+<h3>Warning Signs Identified</h3>
+<ul id="signals"></ul>
 
-        <ul id="signals"></ul>
+<h3>Recommended Actions</h3>
+<ul id="advice"></ul>
 
-        <h3>Recommended Next Steps</h3>
+<p class="muted">
+<strong>Detection engine:</strong>
+<span id="engine">
+Local rule-based checker
+</span>
+</p>
 
-        <ul id="advice"></ul>
-
-        <p class="muted">
-            <strong>Detection engine:</strong>
-            <span id="engine">
-                Local rule-based checker
-            </span>
-        </p>
-
-    </div>
+</div>
 
 </section>
 
 
 <section class="card notice">
 
-    <h2>Important Safety Information</h2>
+<h2>Important Safety Information</h2>
 
-    <p>
-        AI SAFEGUARD Version 2.0 is an experimental
-        educational demonstrator.
-    </p>
+<p>
+AI SAFEGUARD Version 2.1 is an experimental
+educational demonstrator.
+</p>
 
-    <p>
-        It has not been independently validated for
-        detecting fraud and is not production-ready.
-    </p>
+<p>
+It has not been independently validated
+for fraud detection and is not production-ready.
+</p>
 
-    <p>
-        The checker may miss fraudulent messages or
-        incorrectly flag genuine communications.
-    </p>
+<p>
+It may miss fraudulent messages or
+incorrectly flag genuine communications.
+</p>
 
-    <p>
-        <strong>
-            A message receiving a low-warning result
-            must never be assumed to be safe.
-        </strong>
-    </p>
+<p>
+<strong>
+No assessment confirms that a message is safe.
+</strong>
+</p>
 
-    <p>
-        Do not enter passwords, bank account details,
-        authentication codes or other sensitive information.
-    </p>
+<p>
+Do not enter passwords, bank details,
+authentication codes or sensitive personal information.
+</p>
 
-    <p>
-        Analysis takes place locally in your browser.
-        This prototype does not transmit messages to
-        a server or save a message history.
-    </p>
+<p>
+Analysis takes place locally in your browser.
+This page does not send entered messages
+to a server or save message history.
+</p>
 
-    <p>
-        If uncertain, contact the organisation using
-        independently verified contact details.
-    </p>
+<p>
+If uncertain, contact the organisation
+using independently verified contact details.
+</p>
 
 </section>
 
 </main>
 
 <footer>
-    <p>AI SAFEGUARD Collaborative Initiative</p>
-    <p>Founded by Paul McCleave</p>
-    <p>Experimental Development Prototype | 2027</p>
+<p>AI SAFEGUARD Collaborative Initiative</p>
+<p>Founder: Paul McCleave</p>
+<p>Experimental Development Version 2.1 | 2027</p>
 </footer>
 
 
@@ -314,389 +293,462 @@ footer {
 "use strict";
 
 /*
- AI SAFEGUARD
- Scam Message Checker 2.0
+AI SAFEGUARD Scam Checker 2.1
 
- Experimental rule-based fraud warning system.
+Experimental rule-based fraud warning system.
 
- This is NOT a trained AI detection engine.
+No external API calls.
+No message storage.
+No trained AI model.
 
- The results are illustrative and have not
- been independently validated.
+Detection scores are illustrative heuristics,
+not validated probabilities.
 */
 
+const $ = id => document.getElementById(id);
 
-const messageBox = document.getElementById("message");
-
-const analyseButton = document.getElementById("analyse");
-
-const clearButton = document.getElementById("clear");
-
-const riskDisplay = document.getElementById("risk");
-
-const summaryDisplay = document.getElementById("summary");
-
-const resultDisplay = document.getElementById("result");
-
-const signalsDisplay = document.getElementById("signals");
-
-const adviceDisplay = document.getElementById("advice");
-
-const engineDisplay = document.getElementById("engine");
-
-const errorDisplay = document.getElementById("error");
-
-const countDisplay = document.getElementById("count");
+const messageBox = $("message");
+const riskDisplay = $("risk");
+const summaryDisplay = $("summary");
+const resultDisplay = $("result");
+const signalsDisplay = $("signals");
+const adviceDisplay = $("advice");
+const errorDisplay = $("error");
+const countDisplay = $("count");
 
 
 /*
- Detection rules
-
- Each matching pattern contributes a warning weight.
-
- These weights are development assumptions,
- not statistically validated probabilities.
+DETECTION RULES
 */
 
-const detectionRules = [
+const rules = [
 
-    {
-        pattern: /\bsafe account\b/i,
-        weight: 5,
-        reason: "Request involving a supposedly safe account"
-    },
+{
+name: "Safe account transfer request",
+pattern: /\bsafe account\b|\bmove (?:your|my|the) money\b|\btransfer (?:your|my|the) money\b/i,
+weight: 5
+},
 
-    {
-        pattern: /\bmove (my|your|the) money\b/i,
-        weight: 5,
-        reason: "Instruction to move money"
-    },
+{
+name: "Family impersonation or new-number request",
+pattern: /\b(?:hi|hello)\s+(?:mum|mom|dad)\b|\bthis is my new number\b/i,
+weight: 3
+},
 
-    {
-        pattern: /\btransfer (my|your|the) money\b/i,
-        weight: 5,
-        reason: "Instruction to transfer money"
-    },
+{
+name: "HMRC or tax refund claim",
+pattern: /\bhmrc\b|\btax refund\b|\bclaim (?:your|a) refund\b/i,
+weight: 2
+},
 
-    {
-        pattern: /\b(parcel|package|delivery|courier|postage)\b/i,
-        weight: 1,
-        reason: "Delivery or parcel reference"
-    },
+{
+name: "Prize or unexpected reward",
+pattern: /\b(?:winner|won|lottery|prize|congratulations)\b/i,
+weight: 2
+},
 
-    {
-        pattern: /\b(pay|payment|fee|charge)\b/i,
-        weight: 1,
-        reason: "Request involving payment"
-    },
+{
+name: "Remote-access software",
+pattern: /\b(?:anydesk|teamviewer|remote desktop|remote access)\b/i,
+weight: 3
+},
 
-    {
-        pattern: /\b(link|click|tap)\b/i,
-        weight: 1,
-        reason: "Instruction involving a link"
-    },
+{
+name: "Authentication-code request",
+pattern: /\b(?:read me|send me|tell me|share|give me)\b.{0,45}\b(?:code|otp|pin|passcode)\b/i,
+weight: 4
+},
 
-    {
-        pattern: /\b(bank|banking|account|card)\b/i,
-        weight: 1,
-        reason: "Banking or account reference"
-    },
+{
+name: "Account suspension",
+pattern: /\b(?:account|accounts)\b.{0,45}\b(?:suspended|blocked|locked|restricted)\b/i,
+weight: 2
+},
 
-    {
-        pattern: /\b(urgent|immediately|today|act now)\b/i,
-        weight: 1,
-        reason: "Time pressure or urgency"
-    },
+{
+name: "Delivery or parcel reference",
+pattern: /\b(?:parcel|package|delivery|courier|postage)\b/i,
+weight: 1
+},
 
-    {
-        pattern: /\b(password|verification code|otp|pin number)\b/i,
-        weight: 3,
-        reason: "Sensitive authentication information"
-    },
+{
+name: "Payment request",
+pattern: /\b(?:pay|payment|fee|charge|send money|transfer funds)\b/i,
+weight: 1
+},
 
-    {
-        pattern: /\b(suspended|blocked|locked|held)\b/i,
-        weight: 1,
-        reason: "Claim of an account or delivery problem"
-    },
+{
+name: "Urgency or pressure",
+pattern: /\b(?:urgent|immediately|act now|today|final warning)\b/i,
+weight: 1
+},
 
-    {
-        pattern: /\b(gift card|bitcoin|cryptocurrency)\b/i,
-        weight: 2,
-        reason: "Unusual payment method"
-    }
+{
+name: "Sensitive credentials",
+pattern: /\b(?:password|verification code|pin number|otp)\b/i,
+weight: 1
+}
 
 ];
 
 
 /*
- Reset assessment
+WEBSITE ADDRESS DETECTION
+*/
+
+const websitePattern =
+/(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/gi;
+
+
+/*
+NEGATIVE STATEMENT DETECTION
+
+These rules reduce selected false positives.
+They do not establish authenticity.
+*/
+
+const noFeePattern =
+/\b(?:no fee|nothing to pay|no payment required)\b/i;
+
+const noPasswordPattern =
+/\b(?:never ask for|never share|do not share|don't share)\b.{0,35}\b(?:password|pin|code)\b/i;
+
+
+/*
+RESET
 */
 
 function resetAssessment() {
 
-    riskDisplay.textContent = "Not yet assessed";
+riskDisplay.textContent = "Not yet assessed";
 
-    riskDisplay.className = "badge unknown";
+riskDisplay.className = "badge unknown";
 
-    summaryDisplay.textContent =
-        "No message has been analysed.";
+summaryDisplay.textContent =
+"No message has been analysed.";
 
-    resultDisplay.hidden = true;
+resultDisplay.hidden = true;
 
-    errorDisplay.textContent = "";
+errorDisplay.textContent = "";
 
 }
 
 
 /*
- Safely display list items
-
- textContent is used instead of innerHTML
- to prevent entered messages being interpreted
- as executable HTML.
+SAFE LIST DISPLAY
 */
 
-function displayList(element, items) {
+function displayList(element, values) {
 
-    element.replaceChildren();
+element.replaceChildren();
 
-    items.forEach(function(item) {
+values.forEach(value => {
 
-        const li = document.createElement("li");
+const item = document.createElement("li");
 
-        li.textContent = item;
+item.textContent = value;
 
-        element.appendChild(li);
+element.appendChild(item);
 
-    });
+});
 
 }
 
 
 /*
- Main analysis function
+MAIN ANALYSIS
 */
 
 function analyseMessage() {
 
-    const text = messageBox.value.trim();
+const text = messageBox.value.trim();
 
-    if (text.length === 0) {
+if (!text) {
 
-        resetAssessment();
+resetAssessment();
 
-        errorDisplay.textContent =
-            "Please enter a message before analysing.";
+errorDisplay.textContent =
+"Please enter a message.";
 
-        return;
+return;
 
-    }
+}
 
-    errorDisplay.textContent = "";
+errorDisplay.textContent = "";
 
-    let score = 0;
+let score = 0;
 
-    const warningSigns = [];
+const warningSigns = [];
 
 
-    /*
-     Apply detection rules
-    */
+/*
+APPLY RULES
+*/
 
-    detectionRules.forEach(function(rule) {
+rules.forEach(rule => {
 
-        if (rule.pattern.test(text)) {
+let matched = rule.pattern.test(text);
 
-            score += rule.weight;
+if (
+rule.name === "Payment request" &&
+noFeePattern.test(text)
+) {
+matched = false;
+}
 
-            warningSigns.push(rule.reason);
+if (
+rule.name === "Sensitive credentials" &&
+noPasswordPattern.test(text)
+) {
+matched = false;
+}
 
-        }
+if (matched) {
 
-    });
+score += rule.weight;
 
+warningSigns.push(rule.name);
 
-    /*
-     Identify combined delivery scam patterns
-    */
+}
 
-    const deliveryReference =
-        /\b(parcel|package|delivery|courier|postage)\b/i.test(text);
+});
 
-    const paymentRequest =
-        /\b(pay|payment|fee|charge)\b/i.test(text);
 
-    const linkRequest =
-        /\b(link|click|tap)\b/i.test(text);
+/*
+DETECT WEBSITES
+*/
 
+const websites = text.match(websitePattern) || [];
 
-    if (
-        deliveryReference &&
-        paymentRequest &&
-        linkRequest
-    ) {
+if (websites.length > 0) {
 
-        score += 3;
+score += 1;
 
-        warningSigns.push(
-            "Parcel payment request combined with a link"
-        );
-
-    }
-
-
-    /*
-     Determine warning classification
-    */
-
-    let classification;
-
-    let explanation;
-
-    let advice;
-
-
-    if (score >= 4) {
-
-        classification = "High warning signs";
-
-        explanation =
-            "Several suspicious patterns were identified. " +
-            "Treat this contact as potentially fraudulent.";
-
-        advice = [
-
-            "Do not follow links supplied in the message.",
-
-            "Do not transfer money or disclose authentication codes.",
-
-            "Contact the organisation using independently verified details."
-
-        ];
-
-        riskDisplay.className = "badge high";
-
-    }
-
-    else if (score >= 2) {
-
-        classification = "Some warning signs";
-
-        explanation =
-            "Some suspicious patterns were identified. " +
-            "The checker cannot determine whether the message is genuine.";
-
-        advice = [
-
-            "Do not assume the message is genuine.",
-
-            "Verify unexpected requests independently.",
-
-            "Avoid sharing sensitive information."
-
-        ];
-
-        riskDisplay.className = "badge caution";
-
-    }
-
-    else {
-
-        classification = "No strong warning signs detected";
-
-        explanation =
-            "This limited checker did not identify strong warning patterns. " +
-            "This does not establish that the message is safe.";
-
-        advice = [
-
-            "Do not treat this result as confirmation of safety.",
-
-            "Verify unexpected requests through official channels.",
-
-            "Remain cautious about links and requests for information."
-
-        ];
-
-        riskDisplay.className = "badge unknown";
-
-    }
-
-
-    /*
-     Display assessment
-    */
-
-    riskDisplay.textContent = classification;
-
-    summaryDisplay.textContent = explanation;
-
-
-    if (warningSigns.length === 0) {
-
-        warningSigns.push(
-            "No listed warning patterns matched. " +
-            "Fraud may still be present."
-        );
-
-    }
-
-
-    displayList(signalsDisplay, warningSigns);
-
-    displayList(adviceDisplay, advice);
-
-
-    engineDisplay.textContent =
-        "Local rule-based pattern checker (not an AI model)";
-
-
-    resultDisplay.hidden = false;
+warningSigns.push(
+"Website address detected; legitimacy not verified"
+);
 
 }
 
 
 /*
- Button controls
+DELIVERY SCAM COMBINATION
 */
 
-analyseButton.addEventListener(
-    "click",
-    analyseMessage
+const delivery =
+/\b(?:parcel|package|delivery|postage)\b/i.test(text);
+
+const payment =
+/\b(?:pay|payment|fee|charge)\b/i.test(text);
+
+if (
+delivery &&
+payment &&
+websites.length > 0 &&
+!noFeePattern.test(text)
+) {
+
+score += 3;
+
+warningSigns.push(
+"Delivery payment request combined with a website"
 );
 
-
-clearButton.addEventListener("click", function() {
-
-    messageBox.value = "";
-
-    countDisplay.textContent =
-        "0 / 2000 characters";
-
-    resetAssessment();
-
-    messageBox.focus();
-
-});
+}
 
 
 /*
- Character counter
+FAMILY IMPERSONATION COMBINATION
 */
 
-messageBox.addEventListener("input", function() {
+const family =
+/\b(?:mum|mom|dad|son|daughter)\b/i.test(text);
 
-    countDisplay.textContent =
-        messageBox.value.length + " / 2000 characters";
+const money =
+/\b(?:send|transfer|pay)\b.{0,25}(?:£\s?\d+|money|cash)\b/i.test(text);
 
-    resetAssessment();
+if (family && money) {
+
+score += 3;
+
+warningSigns.push(
+"Family-related request involving money"
+);
+
+}
+
+
+/*
+REFUND WEBSITE COMBINATION
+*/
+
+const refund =
+/\b(?:refund|hmrc|tax rebate)\b/i.test(text);
+
+if (refund && websites.length > 0) {
+
+score += 2;
+
+warningSigns.push(
+"Refund or tax reference combined with a website"
+);
+
+}
+
+
+/*
+RISK CLASSIFICATION
+*/
+
+let classification;
+let explanation;
+let advice;
+
+
+if (score >= 4) {
+
+classification = "High warning signs";
+
+explanation =
+"Several patterns associated with fraudulent " +
+"communications were identified. " +
+"Treat this contact as potentially fraudulent.";
+
+riskDisplay.className = "badge high";
+
+advice = [
+
+"Do not follow unexpected links.",
+
+"Do not send money or authentication codes.",
+
+"Contact the organisation using independently verified details.",
+
+"If you have already paid or disclosed credentials, contact your bank or relevant provider promptly."
+
+];
+
+}
+
+else if (score >= 2) {
+
+classification = "Some warning signs";
+
+explanation =
+"The message contains patterns requiring caution. " +
+"Its authenticity has not been established.";
+
+riskDisplay.className = "badge caution";
+
+advice = [
+
+"Do not assume this message is genuine.",
+
+"Verify unexpected requests independently.",
+
+"Avoid sharing personal or financial information."
+
+];
+
+}
+
+else {
+
+classification = "Cannot confirm safety";
+
+explanation =
+"The checker found few or no listed warning patterns. " +
+"This does not mean the message is safe. " +
+"Fraud may still be present.";
+
+riskDisplay.className = "badge unknown";
+
+advice = [
+
+"Do not treat this result as approval.",
+
+"Check unexpected requests through official channels.",
+
+"Remain cautious about links, payments and personal information."
+
+];
+
+}
+
+
+/*
+DISPLAY RESULTS
+*/
+
+riskDisplay.textContent = classification;
+
+summaryDisplay.textContent = explanation;
+
+if (warningSigns.length === 0) {
+
+warningSigns.push(
+"No listed warning patterns matched."
+);
+
+}
+
+displayList(
+signalsDisplay,
+warningSigns
+);
+
+displayList(
+adviceDisplay,
+advice
+);
+
+$("engine").textContent =
+"Local rule-based pattern checker (not an AI model)";
+
+resultDisplay.hidden = false;
+
+}
+
+
+/*
+BUTTON CONTROLS
+*/
+
+$("analyse").addEventListener(
+"click",
+analyseMessage
+);
+
+$("clear").addEventListener("click", () => {
+
+messageBox.value = "";
+
+countDisplay.textContent =
+"0 / 3000 characters";
+
+resetAssessment();
+
+messageBox.focus();
 
 });
 
 
 /*
- Initial state
+CHARACTER COUNTER
+*/
+
+messageBox.addEventListener("input", () => {
+
+countDisplay.textContent =
+messageBox.value.length + " / 3000 characters";
+
+resetAssessment();
+
+});
+
+
+/*
+INITIAL STATE
 */
 
 resetAssessment();
