@@ -1,18 +1,17 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta http-equiv="Content-Security-Policy"
-content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+>
 
 <title>Claude Scam Checker | AI SAFEGUARD</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -39,6 +38,7 @@ h1 {
 }
 
 textarea {
+    display: block;
     width: 100%;
     min-height: 160px;
     padding: 12px;
@@ -117,12 +117,10 @@ textarea:focus-visible {
         width: 100%;
     }
 }
-
 </style>
 </head>
 
 <body>
-
 <main>
 
 <h1>Claude Scam Checker</h1>
@@ -132,25 +130,24 @@ textarea:focus-visible {
 </p>
 
 <p>
-Experimental independent fraud-awareness prototype.
+Experimental independent fraud-awareness prototype,
+Version 1.2.
 </p>
 
 <p>
-This checker uses written detection rules,
-not a live AI model.
-It may miss scams or incorrectly flag genuine messages.
+This checker uses written detection rules, not a live
+AI model. It may miss scams or incorrectly flag
+genuine messages.
 </p>
 
 <label for="msg">
-<strong>
-Paste a message or describe a suspicious call:
-</strong>
+<strong>Paste a message or describe a suspicious call:</strong>
 </label>
 
 <textarea
-id="msg"
-maxlength="2000"
-placeholder="Enter a suspicious message here."
+    id="msg"
+    maxlength="2000"
+    placeholder="Enter a suspicious message here."
 ></textarea>
 
 <p id="counter" class="muted">
@@ -167,20 +164,17 @@ Clear
 
 <div id="result" role="status" aria-live="polite" hidden>
 
-<h2 id="verdict"></h2>
+    <h2 id="verdict"></h2>
 
-<h3>Reasons for this assessment</h3>
+    <h3>Reasons for this assessment</h3>
+    <ul id="why"></ul>
 
-<ul id="why"></ul>
+    <h3>Recommended action</h3>
+    <p id="next"></p>
 
-<h3>Recommended action</h3>
-
-<p id="next"></p>
-
-<p class="muted">
-Detection method:
-Local rule-based analysis
-</p>
+    <p class="muted">
+        Detection method: Local rule-based analysis
+    </p>
 
 </div>
 
@@ -193,13 +187,12 @@ This checker cannot confirm that any message is safe.
 </p>
 
 <p>
-It is experimental, unvalidated and not
-production-ready.
+It is experimental, unvalidated and not production-ready.
 </p>
 
 <p>
-Do not enter passwords, bank details,
-authentication codes or private information.
+Do not enter passwords, bank details, authentication
+codes or private information.
 </p>
 
 <p>
@@ -208,8 +201,8 @@ This page does not send or save entered messages.
 </p>
 
 <p>
-Always verify unexpected requests using
-contact details obtained independently.
+Always verify unexpected requests using contact
+details obtained independently.
 </p>
 
 </section>
@@ -220,18 +213,18 @@ contact details obtained independently.
 "use strict";
 
 /*
-AI SAFEGUARD
-Claude Scam Checker
-Corrected Version 1.1
+ AI SAFEGUARD
+ Claude Scam Checker
+ Corrected Development Version 1.2
 
-Experimental rules-based detection.
+ Experimental rule-based detection.
 
-No external API calls.
-No storage.
-No trained AI model.
+ No external API calls.
+ No message storage.
+ No trained AI model.
 
-Scores are heuristic warning indicators,
-not probabilities of fraud.
+ Scores are heuristic indicators,
+ not probabilities of fraud.
 */
 
 const OFFICIAL = [
@@ -256,95 +249,92 @@ const OFFICIAL = [
 const BRANDS =
 /royalmail|evri|dpd|netflix|amazon|paypal|apple|microsoft|hsbc|barclays|lloyds|natwest|santander|hmrc|dvla|gov|nhs/;
 
-
-/*
-Detection rules
-*/
-
 const RULES = [
 
 {
-id: "money",
-points: 3,
-why: "Requests money or a financial transfer",
-pattern: /\b(send|transfer|move|pay|lend|deposit|withdraw)\b.{0,50}(£\s?\d+|\$\s?\d+|\b(money|funds|savings|fee|fees|fine|charge|balance|amount)\b)/i
+    id: "money",
+    points: 3,
+    why: "Requests money or a financial transfer",
+    pattern: /\b(send|transfer|move|pay|lend|deposit|withdraw)\b.{0,50}(£\s?\d+|\$\s?\d+|\b(money|funds|savings|fee|fees|fine|charge|balance|amount)\b)/i
 },
 
 {
-id: "secret",
-points: 5,
-why: "Requests passwords, codes or financial details",
-pattern: /\b(read|send|tell|give|reply|enter|confirm|share|provide|update|verify|forward)\b.{0,50}\b(code|codes|password|passwords|passcode|pin|otp|bank details|card details|account details)\b/i
+    id: "secret",
+    points: 5,
+    why: "Requests passwords, codes or financial details",
+    pattern: /\b(read|send|tell|give|reply|enter|confirm|share|provide|update|verify|forward)\b.{0,50}\b(code|codes|password|passwords|passcode|pin|otp|bank details|card details|account details)\b/i
 },
 
 {
-id: "safe",
-points: 6,
-why: "Mentions transferring money to a supposedly safe account",
-pattern: /\b(safe|secure|holding)\s+account\b/i
+    id: "safe",
+    points: 6,
+    why: "Mentions a supposedly safe account",
+    pattern: /\b(safe|secure|holding)\s+account\b/i
 },
 
 {
-id: "remote",
-points: 5,
-why: "References remote-access software or device access",
-pattern: /\b(anydesk|teamviewer|quicksupport|remote access|remote desktop|remote support)\b/i
+    id: "remote",
+    points: 5,
+    why: "References remote-access software or device access",
+    pattern: /\b(anydesk|teamviewer|quicksupport|remote access|remote desktop|remote support)\b/i
 },
 
 {
-id: "gift",
-points: 4,
-why: "Requests gift cards or cryptocurrency",
-pattern: /\b(buy|send|pay|purchase|get|transfer|invest)\b.{0,50}\b(gift cards?|vouchers?|bitcoin|crypto|cryptocurrency|usdt)\b/i
+    id: "gift",
+    points: 4,
+    why: "Requests gift cards or cryptocurrency",
+    pattern: /\b(buy|send|pay|purchase|get|transfer|invest)\b.{0,50}\b(gift cards?|vouchers?|bitcoin|crypto|cryptocurrency|usdt)\b/i
 },
 
 {
-id: "family",
-points: 4,
-why: "Possible family impersonation or new-number request",
-pattern: /\b(mum|mom|dad|nan|grandad|grandma)\b.{0,120}\b(new number|new phone|lost my phone|broke my phone|dropped my phone)\b|\b(new number|new phone|lost my phone)\b.{0,120}\b(mum|mom|dad)\b/i
+    id: "family",
+    points: 4,
+    why: "Possible family impersonation or new-number request",
+    pattern: /\b(mum|mom|dad|nan|grandad|grandma)\b.{0,120}\b(new number|new phone|lost my phone|broke my phone|dropped my phone)\b|\b(new number|new phone|lost my phone)\b.{0,120}\b(mum|mom|dad)\b/i
 },
 
 {
-id: "secrecy",
-points: 3,
-why: "Requests secrecy",
-pattern: /\b(don't tell anyone|do not tell anyone|keep this secret|keep it secret|between us)\b/i
+    id: "secrecy",
+    points: 3,
+    why: "Requests secrecy",
+    pattern: /\b(don't tell anyone|do not tell anyone|keep this secret|keep it secret|between us)\b/i
 },
 
 {
-id: "bait",
-points: 2,
-why: "Offers a prize, refund or unexpected reward",
-pattern: /\b(winner|prize|refund|rebate|you are owed|compensation|lottery|claim your prize|claim your refund)\b/i
+    id: "bait",
+    points: 2,
+    why: "Offers a prize, refund or unexpected reward",
+    pattern: /\b(winner|prize|refund|rebate|you are owed|compensation|lottery|claim your prize|claim your refund)\b/i
 },
 
 {
-id: "threat",
-points: 2,
-why: "Claims an account problem, penalty or urgent issue",
-pattern: /\b(suspended|locked|blocked|compromised|unusual activity|fraudulent activity|arrest|legal action|warrant|penalty|overdue|unpaid|outstanding|expired|virus|redelivery|reschedule|held)\b/i
+    id: "threat",
+    points: 2,
+    why: "Claims an account problem, penalty or urgent issue",
+    pattern: /\b(suspended|locked|blocked|compromised|unusual activity|fraudulent activity|arrest|legal action|warrant|penalty|overdue|unpaid|outstanding|expired|virus|redelivery|reschedule|held)\b/i
 },
 
 {
-id: "urgent",
-points: 1,
-why: "Uses urgency or time pressure",
-pattern: /\b(urgent|immediately|right now|today|act now|final warning|as soon as possible|asap)\b/i
+    id: "urgent",
+    points: 1,
+    why: "Uses urgency or time pressure",
+    pattern: /\b(urgent|immediately|right now|today|act now|final warning|as soon as possible|asap)\b/i
 },
 
 {
-id: "click",
-points: 1,
-why: "Requests interaction with a link or contact method",
-pattern: /\b(click|tap|follow the link|visit|call us|reply now|reply yes)\b/i
+    id: "click",
+    points: 1,
+    why: "Requests interaction with a link or contact method",
+    pattern: /\b(click|tap|follow the link|visit|call us|reply now|reply yes)\b/i
 }
 
 ];
 
-
 /*
-Website detection
+ Website address detection.
+
+ A listed domain is not proof that a message
+ is genuine. A scammer can mention a real domain.
 */
 
 function findLinks(text) {
@@ -353,7 +343,6 @@ function findLinks(text) {
     /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/[^\s]*)?/gi;
 
     const results = [];
-
     let match;
 
     while ((match = pattern.exec(text)) !== null) {
@@ -377,19 +366,16 @@ function findLinks(text) {
             unusual,
             imitates
         });
-
     }
 
     return results;
-
 }
 
-
 /*
-Negative statement handling
+ Limited negative-statement handling.
 
-This only reduces selected false alarms.
-It does not establish authenticity.
+ Negation is checked within the same clause.
+ This is not full language understanding.
 */
 
 function isNegated(clause, matchIndex) {
@@ -400,12 +386,10 @@ function isNegated(clause, matchIndex) {
     );
 
     return /\b(never|do not|don't|will not|won't|no need to|nothing to)\b/i.test(before);
-
 }
 
-
 /*
-Main detection function
+ Main assessment.
 */
 
 function checkMessage(raw) {
@@ -417,11 +401,14 @@ function checkMessage(raw) {
         .replace(/[’‘]/g, "'");
 
     /*
-    Corrected clause splitting.
+     Corrected, valid JavaScript clause splitting.
+
+     Separates at sentence-ending punctuation,
+     semicolons, newlines and contrast words.
     */
 
     const clauses = text.split(
-        /[!?;\n]+|[.,](?=\s|$)|\b(?:but|however|instead)\b/
+        /?=\s|$|\b(?:but|however|instead)\b/
     );
 
     const findings = new Map();
@@ -436,14 +423,8 @@ function checkMessage(raw) {
                 continue;
             }
 
-            /*
-            Avoid selected false alarms where
-            the message explicitly says not
-            to perform an action.
-            */
-
             if (
-                ["money", "secret", "includes(rule.id) &&
+                ["money", "secret", "safe", "gift"].includes(rule.id) &&
                 isNegated(clause, match.index)
             ) {
                 continue;
@@ -453,14 +434,11 @@ function checkMessage(raw) {
                 rule.id,
                 [rule.points, rule.why]
             );
-
         }
-
     }
 
-
     /*
-    Examine website addresses.
+     Examine website addresses.
     */
 
     const links = findLinks(text);
@@ -471,13 +449,11 @@ function checkMessage(raw) {
             "fake",
             [
                 5,
-                "Website address contains a recognised organisation's name but is not on the checker's reference list"
+                "Website address resembles a recognised organisation but is not on the reference list"
             ]
         );
 
-    }
-
-    else if (links.some(link => link.unusual)) {
+    } else if (links.some(link => link.unusual)) {
 
         findings.set(
             "unusual",
@@ -487,9 +463,7 @@ function checkMessage(raw) {
             ]
         );
 
-    }
-
-    else if (links.some(link => !link.official)) {
+    } else if (links.some(link => !link.official)) {
 
         findings.set(
             "unknownlink",
@@ -498,12 +472,10 @@ function checkMessage(raw) {
                 "Website address is not recognised by this checker"
             ]
         );
-
     }
 
-
     /*
-    Combined warning patterns.
+     Combined warning patterns.
     */
 
     const has = id => findings.has(id);
@@ -525,29 +497,24 @@ function checkMessage(raw) {
                 "Combines a problem or reward with a request to respond"
             ]
         );
-
     }
 
-
     /*
-    Calculate warning score.
+     Calculate heuristic warning score.
     */
 
     const score = [...findings.values()]
-        .reduce((total, value) => total + value[0], 0);
+        .reduce(
+            (total, value) => total + value[0],
+            0
+        );
 
-    let level;
+    let level = "unknown";
 
     if (score >= 5) {
         level = "high";
-    }
-
-    else if (score >= 2) {
+    } else if (score >= 2) {
         level = "care";
-    }
-
-    else {
-        level = "unknown";
     }
 
     return {
@@ -556,12 +523,10 @@ function checkMessage(raw) {
         reasons: [...findings.values()]
             .map(value => value[1])
     };
-
 }
 
-
 /*
-User interface
+ User interface.
 */
 
 const $ = id => document.getElementById(id);
@@ -571,34 +536,30 @@ const resultBox = $("result");
 
 const VIEW = {
 
-high: [
-    "Stop: strong warning signs",
-    "Do not pay, click, reply or share information. Verify the request using independently obtained contact details. If money or banking information has already been disclosed, contact your bank promptly."
-],
+    high: [
+        "Stop: strong warning signs",
+        "Do not pay, click, reply or share information. Verify the request using independently obtained contact details. If money or banking information has already been disclosed, contact your bank promptly."
+    ],
 
-care: [
-    "Be careful: some warning signs",
-    "Check independently with the organisation or person concerned. Do not rely on contact details supplied in the suspicious message."
-],
+    care: [
+        "Be careful: some warning signs",
+        "Check independently with the organisation or person concerned. Do not rely on contact details supplied in the suspicious message."
+    ],
 
-unknown: [
-    "Cannot confirm safety",
-    "No strong warning pattern was found. This does not mean the message is safe. Verify unexpected requests independently."
-]
+    unknown: [
+        "Cannot confirm safety",
+        "No strong warning pattern was found. This does not mean the message is safe. Verify unexpected requests independently."
+    ]
 
 };
 
-
 /*
-Reset results when message changes.
+ Reset results when the message changes.
 */
 
 function resetResults() {
-
     resultBox.hidden = true;
-
 }
-
 
 messageBox.addEventListener(
     "input",
@@ -609,13 +570,11 @@ messageBox.addEventListener(
             " / 2000 characters";
 
         resetResults();
-
     }
 );
 
-
 /*
-Clear button.
+ Clear button.
 */
 
 $("clear").addEventListener(
@@ -630,13 +589,11 @@ $("clear").addEventListener(
         resetResults();
 
         messageBox.focus();
-
     }
 );
 
-
 /*
-Check button.
+ Check button.
 */
 
 $("go").addEventListener(
@@ -660,7 +617,6 @@ $("go").addEventListener(
                 "Please enter a message.";
 
             return;
-
         }
 
         const result = checkMessage(text);
@@ -682,9 +638,7 @@ $("go").addEventListener(
 
             $("why").appendChild(item);
 
-        }
-
-        else {
+        } else {
 
             for (const reason of result.reasons) {
 
@@ -694,11 +648,8 @@ $("go").addEventListener(
                 item.textContent = reason;
 
                 $("why").appendChild(item);
-
             }
-
         }
-
     }
 );
 
