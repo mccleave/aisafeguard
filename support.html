@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Support the development of AI SAFEGUARD, an experimental cybersecurity demonstrator helping people understand online scams and cyber fraud.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>Support AI SAFEGUARD</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1220;
+      color: #e5edf8;
+      --border: #263650;
+      --muted: #9aabc2;
+      --accent: #60d5f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 38px 20px;
+      background: radial-gradient(ellipse at 50% -20%, rgb(33 109 146 / 20%), transparent 55%), #0b1220;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    .container { width: min(100%, 1000px); margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; }
+    .eyebrow { margin: 0 0 12px; color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.04; letter-spacing: -.06em; }
+    h2 { margin: 0 0 12px; font-size: 1.3rem; }
+    p { color: #c4d1e2; }
+    .hero-copy { max-width: 700px; margin: 22px 0 0; font-size: clamp(1.05rem, 2.4vw, 1.25rem); }
+    .target { min-width: 185px; padding: 18px 22px; border: 1px solid #42617b; border-radius: 14px; background: rgb(18 29 48 / 92%); }
+    .target span { display: block; color: var(--muted); font-size: .85rem; }
+    .target strong { display: block; color: #f0f6ff; font-size: 2rem; letter-spacing: -.04em; }
+    .notice { margin-top: 34px; padding: 18px 20px; border: 1px solid #8a641c; border-radius: 12px; background: rgb(133 77 14 / 18%); }
+    .notice strong { color: #f7c66a; }
+    .notice p { margin: 5px 0 0; }
+    .section { margin-top: 54px; }
+    .section-intro { max-width: 720px; margin: 0 0 22px; color: var(--muted); }
+    .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(145deg, rgb(24 38 59 / 94%), rgb(16 27 44 / 96%)); }
+    .card h2 { color: #f0f6ff; }
+    .card p { margin: 0; }
+    .budget-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: rgb(18 29 48 / 92%); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    caption { padding: 16px 20px; color: var(--muted); text-align: left; }
+    th, td { padding: 12px 20px; border-top: 1px solid var(--border); }
+    th { color: #f0f6ff; font-weight: 700; }
+    td:last-child, th:last-child { width: 150px; text-align: right; white-space: nowrap; }
+    tfoot { color: #f0f6ff; font-weight: 800; }
+    .estimate-note { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 58px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    @media (max-width: 720px) {
+      body { padding: 26px 14px; }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 20px; }
+      .target { width: fit-content; }
+      .card-grid { grid-template-columns: 1fr; }
+      .section { margin-top: 42px; }
+      .card { padding: 18px; }
+      th, td { padding: 11px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="demo.html">Demo</a>
+        <a href="charts.html">Charts</a>
+        <a href="map.html">Attack Map</a>
+        <details>
+          <summary>More</summary>
+          <div class="menu-panel">
+            <a href="staging.html">Staging Status</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="support.html" aria-current="page">Support AI SAFEGUARD</a>
+            <a href="gemini-scam-checker.html">Gemini Scam Checker</a>
+            <a href="scam-checker.html">Scam Checker</a>
+            <a href="claude-scam-checker.html">Claude Scam Checker</a>
+            <a href="manus-scam-checker.html">Manus Scam Checker</a>
+            <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main-content">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">A safer digital future</p>
+        <h1>Support AI SAFEGUARD</h1>
+        <p class="hero-copy">Help prevent individuals and businesses from becoming victims of online scams and cyber fraud.</p>
+      </div>
+      <div class="target" aria-label="Fundraising target: 50,000 pounds">
+        <span>Fundraising target</span>
+        <strong>£50,000</strong>
+      </div>
+    </header>
+
+    <aside class="notice" aria-label="Contribution arrangements">
+      <strong>Secure contribution arrangements are being prepared.</strong>
+      <p>No donation button or bank details are available on this page. We will share safe, transparent ways to contribute once the arrangements are ready.</p>
+    </aside>
+
+    <section class="section" aria-labelledby="project-title">
+      <p class="eyebrow">The project</p>
+      <h2 id="project-title">A practical mission, at an early stage</h2>
+      <p class="section-intro">Founded by Paul McCleave, AI SAFEGUARD aims to help people and organisations recognise and respond to online scams and cyber fraud. AI SAFEGUARD is currently an experimental cybersecurity demonstrator, not a production-ready service. Funding would support professional development, independent testing and secure infrastructure.</p>
+    </section>
+
+    <section class="section" aria-labelledby="support-title">
+      <p class="eyebrow">Ways to support</p>
+      <h2 id="support-title">Building support from across the community</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h2>Individual supporters</h2>
+          <p>Help the project grow by sharing its mission, offering feedback and following development. Secure contribution options are being prepared.</p>
+        </article>
+        <article class="card">
+          <h2>Business sponsors</h2>
+          <p>Businesses can help advance responsible development, contribute relevant expertise or explore sponsorship once formal arrangements are ready. <a href="contact.html">Contact the project</a> to start a conversation.</p>
+        </article>
+        <article class="card">
+          <h2>Potential funding partners</h2>
+          <p>Grant-makers, foundations and other potential partners are invited to discuss the project’s aims, proposed work and provisional budget. <a href="contact.html">Get in touch</a> to explore alignment.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="budget-title">
+      <p class="eyebrow">Planned use of funds</p>
+      <h2 id="budget-title">Provisional development budget</h2>
+      <p class="section-intro">The £50,000 target is an initial planning estimate for the work needed to move the demonstrator forward responsibly.</p>
+      <div class="budget-wrap">
+        <table>
+          <caption>Provisional estimates — figures are planning estimates, not confirmed quotations.</caption>
+          <thead><tr><th scope="col">Work area</th><th scope="col">Estimated amount</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AI scam-detection development</th><td>£15,000</td></tr>
+            <tr><th scope="row">Cybersecurity platform development</th><td>£10,000</td></tr>
+            <tr><th scope="row">Independent security testing</th><td>£7,500</td></tr>
+            <tr><th scope="row">Secure hosting and infrastructure</th><td>£5,000</td></tr>
+            <tr><th scope="row">Privacy, legal and compliance work</th><td>£4,000</td></tr>
+            <tr><th scope="row">Accessibility and public testing</th><td>£3,500</td></tr>
+            <tr><th scope="row">Public education and awareness</th><td>£2,500</td></tr>
+            <tr><th scope="row">Contingency</th><td>£2,500</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total fundraising target</th><td>£50,000</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="estimate-note">All amounts are provisional estimates rather than confirmed supplier quotations. Priorities and costs may change as the work is scoped and independently reviewed.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>AI SAFEGUARD · Experimental cybersecurity demonstrator</span>
+      <span><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></span>
+    </footer>
+  </main>
+</body>
+</html>
