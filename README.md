@@ -77,4 +77,5 @@ Events, the resilience score, and score snapshots are stored in this browser's `
 - [`demo.html`](demo.html) — browser demonstrator with local model inference.
 - [`charts.html`](charts.html) and [`map.html`](map.html) — local demo charts and the protected platform country-map view.
 - [`assets/world-countries.geojson`](assets/world-countries.geojson) — simplified Natural Earth public-domain country boundaries for map rendering.
+- [`assets/site.css`](assets/site.css) — shared navigation, skip link, focus, and responsive site-shell styles.
 - [`ROADMAP.md`](ROADMAP.md) — v1.2–v1.5 status and future direction.

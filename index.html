@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="AI SAFEGUARD is an experimental cyber-resilience demonstrator for exploring event assessment, reporting, and monitoring concepts.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
   <title>AI SAFEGUARD | Cyber Resilience Demonstrator</title>
   <style>
     :root {
@@ -55,6 +56,7 @@
     .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .muted { color: var(--muted); }
     .site-footer { margin-top: 62px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 380px) { h1 { font-size: 2.25rem; } }
     @media (max-width: 720px) {
       body { padding: 26px 14px; }
       .site-nav { align-items: flex-start; flex-direction: column; margin-bottom: 44px; }
@@ -65,28 +67,36 @@
   </style>
 </head>
 <body>
-  <main class="container">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="site-brand" href="index.html">AI SAFEGUARD</a>
-      <div class="site-links">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="demo.html">Demo</a>
-        <a href="gemini-scam-checker.html">Gemini Scam Checker</a>
-        <a href="scam-checker.html">Scam Checker 2.0</a>
-        <a href="claude-scam-checker.html">Claude Scam Checker</a>
-        <a href="manus-scam-checker.html">Manus Scam Checker</a>
-        <a href="chatgpt-scam-shield.html">ChatGPT Scam Checker</a>
         <a href="charts.html">Charts</a>
         <a href="map.html">Attack Map</a>
-        <a href="staging.html">Staging Status</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-      </div>
-    </nav>
+        <details>
+          <summary>More</summary>
+          <div class="menu-panel">
+            <a href="staging.html">Staging Status</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="gemini-scam-checker.html">Gemini Scam Checker</a>
+            <a href="scam-checker.html">Scam Checker</a>
+            <a href="claude-scam-checker.html">Claude Scam Checker</a>
+            <a href="manus-scam-checker.html">Manus Scam Checker</a>
+            <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main-content">
     <header>
       <p class="eyebrow">Cyber resilience demonstrator</p>
       <h1>Make security events easier to understand.</h1>
-      <p class="hero-copy">AI SAFEGUARD is an experimental project exploring how security event assessment, defensive guidance, and resilience reporting can come together in a clear, approachable interface.</p>
+      <p class="hero-copy">An experimental project exploring clearer ways to assess security events, share defensive guidance, and report resilience.</p>
       <div class="hero-actions">
         <a class="button" href="demo.html">Explore the demonstrator</a>
         <a class="button secondary" href="about.html">About the project</a>
@@ -130,7 +140,7 @@
     </section>
     <footer class="site-footer">
       <span>AI SAFEGUARD · Cyber Resilience Demonstrator</span>
-      <span><a href="demo.html">Demo</a> · <a href="charts.html">Charts</a> · <a href="map.html">Attack Map</a> · <a href="staging.html">Staging Status</a> · <a href="about.html">About Us</a> · <a href="contact.html">Contact Us</a></span>
+      <span><a href="demo.html">Demo</a> · <a href="charts.html">Charts</a> · <a href="map.html">Attack Map</a> · <a href="staging.html">Staging Status</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></span>
     </footer>
   </main>
 </body>

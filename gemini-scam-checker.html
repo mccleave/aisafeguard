@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
   <title>Gemini Scam Checker — Client-Side Fraud &amp; Phishing Analyzer</title>
   <style>
     :root {
@@ -64,6 +66,7 @@
       color: #dbeafe;
       font-size: 0.98rem;
     }
+    .site-chrome { margin: 0 0 16px; }
 
     .privacy-badge {
       display: inline-block;
@@ -416,14 +419,28 @@
   </style>
 </head>
 <body>
-
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="demo.html">Demo</a><a href="charts.html">Charts</a><a href="map.html">Attack Map</a>
+        <details><summary>More</summary><div class="menu-panel">
+          <a href="staging.html">Staging Status</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+          <a href="gemini-scam-checker.html" aria-current="page">Gemini Scam Checker</a><a href="scam-checker.html">Scam Checker</a>
+          <a href="claude-scam-checker.html">Claude Scam Checker</a><a href="manus-scam-checker.html">Manus Scam Checker</a>
+          <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+        </div></details>
+      </nav>
+    </header>
+  </div>
   <header>
     <h1>Gemini Scam Checker</h1>
     <p>An independent, rule-based fraud and phishing analysis tool. Paste a suspicious message, email, SMS, or web link to inspect common scam indicators.</p>
     <div class="privacy-badge">100% Local Processing &bull; Zero Network Calls &bull; Nothing Stored</div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="card" aria-labelledby="input-heading">
       <h2 id="input-heading">Analyze a Message, Sender, or Link</h2>
 

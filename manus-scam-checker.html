@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta name="color-scheme" content="light">
   <meta name="description" content="A privacy-first scam message checker. Analyze suspicious messages locally in your browser.">
+  <link rel="stylesheet" href="assets/site.css">
   <title>Manus AI Scam Checker | Experimental Edition</title>
   <style>
     :root {
@@ -33,6 +35,7 @@
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: .01em; }
     .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.55); border-radius: 10px; color: #bde9dc; font-size: 19px; }
     .topnote { color: #d8e8e6; font-size: .88rem; }
+    .site-chrome { margin: 0 0 16px; }
     main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
     .hero { max-width: 750px; margin: 0 auto 30px; text-align: center; }
     .eyebrow { margin: 0 0 9px; color: var(--teal); text-transform: uppercase; font-weight: 800; font-size: .76rem; letter-spacing: .14em; }
@@ -107,13 +110,28 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="demo.html">Demo</a><a href="charts.html">Charts</a><a href="map.html">Attack Map</a>
+        <details><summary>More</summary><div class="menu-panel">
+          <a href="staging.html">Staging Status</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+          <a href="gemini-scam-checker.html">Gemini Scam Checker</a><a href="scam-checker.html">Scam Checker</a>
+          <a href="claude-scam-checker.html">Claude Scam Checker</a><a href="manus-scam-checker.html" aria-current="page">Manus Scam Checker</a>
+          <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+        </div></details>
+      </nav>
+    </header>
+  </div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span>Manus AI Scam Checker <span style="font-weight:500">| Experimental Edition</span></span></div>
       <div class="topnote">Rule-based prototype · Private by design</div>
     </div>
   </header>
-  <main>
+  <main id="main-content">
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">Pause · Check · Verify</p>
       <h1 id="page-title">Could this message be a scam?</h1>

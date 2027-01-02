@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="About AI SAFEGUARD, a browser-based cyber-resilience demonstrator.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
   <title>About Us | AI SAFEGUARD</title>
   <style>
     :root {
@@ -80,19 +81,23 @@
   </style>
 </head>
 <body>
-  <main class="container">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="site-brand" href="index.html">AI SAFEGUARD</a>
-      <div class="site-links">
-        <a href="index.html">Home</a>
-        <a href="demo.html">Demo</a>
-        <a href="charts.html">Charts</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="demo.html">Demo</a><a href="charts.html">Charts</a>
         <a href="map.html">Attack Map</a>
-        <a href="staging.html">Staging Status</a>
-        <a href="about.html" aria-current="page">About Us</a>
-        <a href="contact.html">Contact Us</a>
-      </div>
-    </nav>
+        <details><summary>More</summary><div class="menu-panel">
+          <a href="staging.html">Staging Status</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a>
+          <a href="gemini-scam-checker.html">Gemini Scam Checker</a><a href="scam-checker.html">Scam Checker</a>
+          <a href="claude-scam-checker.html">Claude Scam Checker</a><a href="manus-scam-checker.html">Manus Scam Checker</a>
+          <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+        </div></details>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main-content">
 
     <header>
       <p class="eyebrow">About the project</p>
