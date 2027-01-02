@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- saved from url=(0089)file:///C:/Users/manus/Downloads/Download%20AI%20SAFEGUARD%20repaired%20demonstrator.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <link rel="icon" href="file:///C:/Users/manus/Downloads/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
   <title>Demonstrator | AI SAFEGUARD</title>
   <style>
     :root {
@@ -25,7 +25,7 @@
     body {
       min-width: 320px;
       margin: 0;
-      padding: 48px 20px;
+      padding: 38px 20px;
       background:
         radial-gradient(ellipse at 50% -20%, rgb(33 109 146 / 20%), transparent 55%),
         #0b1220;
@@ -34,19 +34,11 @@
       .container { width: min(100%, 960px); margin: 0 auto; }
       .load-check { padding: 12px 16px; margin: 0 0 16px; border: 2px solid #60d5f2; border-radius: 10px; background: #152f44; color: #ffffff; font-weight: 700; }
       .load-check small { display: block; font-weight: 400; color: #d4e7f5; }
-    .site-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 38px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .site-brand { color: #e5edf8; font-weight: 800; letter-spacing: .04em; text-decoration: none; }
-    .site-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .site-links a, .site-footer a { color: var(--accent); text-decoration: none; }
-    .site-links a:hover, .site-footer a:hover { text-decoration: underline; }
+      .dashboard-toggle { grid-column: 1 / -1; }
+      .dashboard-toggle > summary { min-height: 48px; padding: 13px 18px; border: 1px solid var(--border); border-radius: 10px; background: #15243a; color: #e5edf8; font-weight: 750; cursor: pointer; }
+      .dashboard-toggle[open] > summary { margin-bottom: 16px; }
+    .site-footer a { color: var(--accent); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
     .staging-banner {
       margin: 0 0 28px;
       padding: 16px 18px;
@@ -254,8 +246,6 @@
       .input-footer { align-items: stretch; flex-direction: column; }
       .input-footer button { width: 100%; }
       .history-heading { align-items: flex-start; }
-      .site-nav { align-items: flex-start; flex-direction: column; margin-bottom: 28px; }
-      .site-links { gap: 16px; }
       .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .trend-layout { grid-template-columns: 1fr; }
@@ -265,25 +255,29 @@
   </style>
 </head>
 <body>
-    <main class="container">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="demo.html" aria-current="page">Demo</a>
+        <a href="charts.html">Charts</a><a href="map.html">Attack Map</a>
+        <details><summary>More</summary><div class="menu-panel">
+          <a href="staging.html">Staging Status</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+          <a href="gemini-scam-checker.html">Gemini Scam Checker</a><a href="scam-checker.html">Scam Checker</a>
+          <a href="claude-scam-checker.html">Claude Scam Checker</a><a href="manus-scam-checker.html">Manus Scam Checker</a>
+          <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+        </div></details>
+      </nav>
+    </div>
+  </header>
+    <main class="container" id="main-content">
       <div class="load-check" role="status">AI SAFEGUARD demonstrator loaded
         <small>If you can read this, the page's HTML and styles are displaying. This is an educational prototype, not live protection.</small>
       </div>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="site-brand" href="file:///C:/Users/manus/Downloads/index.html">AI SAFEGUARD</a>
-      <div class="site-links">
-        <a href="file:///C:/Users/manus/Downloads/index.html">Home</a>
-        <a href="file:///C:/Users/manus/Downloads/demo.html" aria-current="page">Demo</a>
-        <a href="file:///C:/Users/manus/Downloads/charts.html">Charts</a>
-        <a href="file:///C:/Users/manus/Downloads/map.html">Attack Map</a>
-        <a href="file:///C:/Users/manus/Downloads/staging.html">Staging Status</a>
-        <a href="file:///C:/Users/manus/Downloads/about.html">About Us</a>
-        <a href="file:///C:/Users/manus/Downloads/contact.html">Contact Us</a>
-      </div>
-    </nav>
     <aside class="staging-banner" aria-labelledby="staging-banner-title">
       <strong id="staging-banner-title">Staging environment · Evaluation only</strong>
-      <p>The AI SAFEGUARD Platform is not production-ready and must not be relied upon for operational security monitoring or incident response. <a href="file:///C:/Users/manus/Downloads/staging.html">Read the full staging notice</a>.</p>
+      <p>The AI SAFEGUARD Platform is not production-ready and must not be relied upon for operational security monitoring or incident response.       <a href="staging.html">Read the full staging notice</a>.</p>
     </aside>
     <header>
       <p class="eyebrow">Cyber resilience demonstrator · Version 1.5</p>
@@ -296,18 +290,20 @@
         <h2 id="input-heading">Security event</h2>
         <form id="eventForm">
           <label for="eventInput">Describe what happened</label>
-          <textarea id="eventInput" name="event" maxlength="500" required="" placeholder="For example: Multiple failed login attempts on a user account"></textarea>
+          <textarea id="eventInput" name="event" maxlength="500" required="" aria-describedby="event-hint" placeholder="For example: Multiple failed login attempts on a user account"></textarea>
           <div class="input-footer">
-            <span class="hint">On-device AI demo · up to 500 characters</span>
+            <span class="hint" id="event-hint">On-device AI demo · up to 500 characters</span>
             <button type="submit">Analyse event</button>
           </div>
         </form>
         <p class="storage-message" id="modelStatus" role="status">AI model not loaded. AI will be tried first; keyword fallback is ready if unavailable.</p>
       </section>
 
+      <details class="dashboard-toggle">
+      <summary>Dashboard metrics and trends</summary>
       <section class="card dashboard-card" aria-labelledby="dashboard-heading">
         <h2 id="dashboard-heading">Dashboard</h2>
-        <div class="dashboard-grid" id="dashboardMetrics" aria-live="polite"><div class="metric-card"><span class="metric-label">Total events</span><strong class="metric-value">0</strong><span class="metric-note">Of 25 retained</span></div><div class="metric-card"><span class="metric-label">Critical events</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">High-risk events</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Events in last 24 hours</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Events in last 7 days</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Critical events in last 30 days</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Average daily events</span><strong class="metric-value">0.0</strong><span class="metric-note">Last 7 days ÷ 7</span></div><div class="metric-card"><span class="metric-label">Average risk</span><strong class="metric-value">—</strong><span class="metric-note">No events yet</span></div><div class="metric-card"><span class="metric-label">Resilience score</span><strong class="metric-value">100 / 100</strong><span class="metric-note">Demonstration score</span></div><div class="metric-card"><span class="metric-label">Score change since start</span><strong class="metric-value">0 points</strong></div><div class="metric-card"><span class="metric-label">Security posture</span><strong class="metric-value">Strong</strong><span class="metric-note">Score: 100</span></div><div class="metric-card"><span class="metric-label">Most frequent threat category</span><strong class="metric-value">—</strong><span class="metric-note">No events yet</span></div></div>
+        <div class="dashboard-grid" id="dashboardMetrics"><div class="metric-card"><span class="metric-label">Total events</span><strong class="metric-value">0</strong><span class="metric-note">Of 25 retained</span></div><div class="metric-card"><span class="metric-label">Critical events</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">High-risk events</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Events in last 24 hours</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Events in last 7 days</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Critical events in last 30 days</span><strong class="metric-value">0</strong></div><div class="metric-card"><span class="metric-label">Average daily events</span><strong class="metric-value">0.0</strong><span class="metric-note">Last 7 days ÷ 7</span></div><div class="metric-card"><span class="metric-label">Average risk</span><strong class="metric-value">—</strong><span class="metric-note">No events yet</span></div><div class="metric-card"><span class="metric-label">Resilience score</span><strong class="metric-value">100 / 100</strong><span class="metric-note">Demonstration score</span></div><div class="metric-card"><span class="metric-label">Score change since start</span><strong class="metric-value">0 points</strong></div><div class="metric-card"><span class="metric-label">Security posture</span><strong class="metric-value">Strong</strong><span class="metric-note">Score: 100</span></div><div class="metric-card"><span class="metric-label">Most frequent threat category</span><strong class="metric-value">—</strong><span class="metric-note">No events yet</span></div></div>
         <p class="score-note">History-based metrics use the latest 25 retained events. Time trends use timestamped records and compare rolling 7-day periods.</p>
       </section>
 
@@ -338,17 +334,18 @@
           <ul class="trend-list" id="recentCriticalEvents"><li><span>No critical events recorded</span><span class="trend-value trend-neutral">—</span></li></ul>
         </section>
       </div>
+      </details>
 
       <section class="card assessment-card" aria-labelledby="assessment-heading">
         <h2 id="assessment-heading">Assessment</h2>
-        <div id="assessment" aria-live="polite" aria-atomic="true">
+        <div id="assessment" aria-live="polite" aria-atomic="false">
           <p class="empty-state">No event analysed yet. Enter an event above to see a sample assessment.</p>
         </div>
       </section>
 
       <section class="card history-card" aria-labelledby="summary-heading">
         <h2 id="summary-heading">Risk summary <span class="score-note">(events in history)</span></h2>
-        <div class="summary-grid" id="riskSummary" aria-live="polite"><div class="summary-item"><span class="summary-count risk-critical">0</span><span class="summary-label">Critical events</span></div><div class="summary-item"><span class="summary-count risk-high">0</span><span class="summary-label">High events</span></div><div class="summary-item"><span class="summary-count risk-medium">0</span><span class="summary-label">Medium events</span></div><div class="summary-item"><span class="summary-count risk-low">0</span><span class="summary-label">Low events</span></div></div>
+        <div class="summary-grid" id="riskSummary"><div class="summary-item"><span class="summary-count risk-critical">0</span><span class="summary-label">Critical events</span></div><div class="summary-item"><span class="summary-count risk-high">0</span><span class="summary-label">High events</span></div><div class="summary-item"><span class="summary-count risk-medium">0</span><span class="summary-label">Medium events</span></div><div class="summary-item"><span class="summary-count risk-low">0</span><span class="summary-label">Low events</span></div></div>
       </section>
 
       <section class="card history-card" aria-labelledby="history-heading">
@@ -375,7 +372,7 @@
     <p class="footnote">This prototype uses a general-purpose natural-language inference model for experimental, on-device classification; it is not trained or validated as a security detector. Model match scores are relative scores across the available labels, not probabilities that an incident occurred. Event text is analyzed in this browser and is not sent by the app for inference. Events are saved in local storage, which is not encrypted; do not enter secrets or sensitive personal information.</p>
     <footer class="site-footer">
       <span>AI SAFEGUARD · Cyber Resilience Demonstrator</span>
-      <span><a href="file:///C:/Users/manus/Downloads/index.html">Home</a> · <a href="file:///C:/Users/manus/Downloads/demo.html">Demo</a> · <a href="file:///C:/Users/manus/Downloads/charts.html">Charts</a> · <a href="file:///C:/Users/manus/Downloads/map.html">Attack Map</a> · <a href="file:///C:/Users/manus/Downloads/staging.html">Staging Status</a> · <a href="file:///C:/Users/manus/Downloads/about.html">About Us</a> · <a href="file:///C:/Users/manus/Downloads/contact.html">Contact Us</a></span>
+      <span><a href="index.html">Home</a> · <a href="demo.html">Demo</a> · <a href="charts.html">Charts</a> · <a href="map.html">Attack Map</a> · <a href="staging.html">Staging Status</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></span>
     </footer>
   </main>
 

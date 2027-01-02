@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'">
+<link rel="stylesheet" href="assets/site.css">
 <title>Claude Scam Checker (experimental)</title>
 <style>
 body{font-family:system-ui,Arial,sans-serif;background:#edf3f9;color:#16243b;margin:0;padding:16px;line-height:1.5}
@@ -13,10 +15,26 @@ button{font:inherit;font-weight:bold;padding:10px 18px;margin:8px 8px 0 0}
 #result{border-left:8px solid #567;padding:4px 14px;margin-top:18px;background:#f1f4f8}
 #result.high{border-color:#a11;background:#ffe6e5}
 #result.care{border-color:#a60;background:#fff2cc}
+.site-chrome{margin:-16px -16px 16px}
 </style>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-chrome">
+  <div class="site-chrome-inner">
+    <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a><a href="demo.html">Demo</a><a href="charts.html">Charts</a><a href="map.html">Attack Map</a>
+      <details><summary>More</summary><div class="menu-panel">
+        <a href="staging.html">Staging Status</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+        <a href="gemini-scam-checker.html">Gemini Scam Checker</a><a href="scam-checker.html">Scam Checker</a>
+        <a href="claude-scam-checker.html" aria-current="page">Claude Scam Checker</a><a href="manus-scam-checker.html">Manus Scam Checker</a>
+        <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+      </div></details>
+    </nav>
+  </header>
+</div>
+<main id="main-content">
 <h1>Claude Scam Checker</h1>
 <p><strong>Experimental.</strong> It uses written rules, not AI, and it will miss scams. It cannot tell you that a message is safe. Your message is not sent or saved by this page.</p>
 <label for="msg"><strong>Paste the message, or describe the call (English only)</strong></label>

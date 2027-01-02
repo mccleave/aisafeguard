@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Local charts for AI SAFEGUARD's browser-based cyber-resilience demonstrator.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
   <title>Charts | AI SAFEGUARD</title>
   <style>
     :root {
@@ -77,19 +78,25 @@
   </style>
 </head>
 <body>
-  <main class="container">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="site-brand" href="index.html">AI SAFEGUARD</a>
-      <div class="site-links">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-chrome">
+    <div class="site-chrome-inner">
+      <a class="site-brand-link" href="index.html">AI SAFEGUARD</a>
+      <nav class="primary-nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
         <a href="demo.html">Demo</a>
         <a href="charts.html" aria-current="page">Charts</a>
         <a href="map.html">Attack Map</a>
-        <a href="staging.html">Staging Status</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-      </div>
-    </nav>
+        <details><summary>More</summary><div class="menu-panel">
+          <a href="staging.html">Staging Status</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+          <a href="gemini-scam-checker.html">Gemini Scam Checker</a><a href="scam-checker.html">Scam Checker</a>
+          <a href="claude-scam-checker.html">Claude Scam Checker</a><a href="manus-scam-checker.html">Manus Scam Checker</a>
+          <a href="chatgpt-scam-shield.html">ChatGPT Scam Shield</a>
+        </div></details>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main-content">
     <header>
       <p class="eyebrow">Local reporting</p>
       <h1>Charts &amp; trends</h1>
@@ -103,15 +110,18 @@
     <div class="grid" style="margin-top:16px">
       <section class="card" aria-labelledby="risk-heading">
         <h2 id="risk-heading">Risk distribution</h2>
-        <div class="bars" id="riskBars"></div>
+        <p class="note" id="riskChartSummary"></p>
+        <div class="bars" id="riskBars" aria-describedby="riskChartSummary"></div>
       </section>
       <section class="card" aria-labelledby="category-heading">
         <h2 id="category-heading">Recorded categories</h2>
-        <div class="bars" id="categoryBars"></div>
+        <p class="note" id="categoryChartSummary"></p>
+        <div class="bars" id="categoryBars" aria-describedby="categoryChartSummary"></div>
       </section>
       <section class="card wide" aria-labelledby="daily-heading">
         <h2 id="daily-heading">Events by day · last 7 days</h2>
-        <div class="daily-bars" id="dailyBars" role="img" aria-label="Events recorded per day over the last seven days"></div>
+        <p class="note" id="dailyChartSummary"></p>
+        <div class="daily-bars" id="dailyBars" role="img" aria-describedby="dailyChartSummary" aria-label="Events recorded per day over the last seven days"></div>
       </section>
     </div>
     <p class="note" id="chartStatus" role="status"></p>
@@ -199,10 +209,14 @@
         node.append(row);
       }
     }
-    renderBars("riskBars", riskLevels.map(level => [
+    const riskCounts = riskLevels.map(level => [
       level.charAt(0) + level.slice(1).toLowerCase(),
       history.filter(item => item.risk === level).length
-    ]), label => label.toLowerCase());
+    ]);
+    renderBars("riskBars", riskCounts, label => label.toLowerCase());
+    document.getElementById("riskChartSummary").textContent = history.length
+      ? `Risk levels across ${history.length} retained event${history.length === 1 ? "" : "s"}: ${riskCounts.map(([label, count]) => `${label} ${count}`).join(", ")}.`
+      : "No events recorded yet.";
     const categories = new Map();
     for (const item of history) {
       const category = typeof item.category === "string" && item.category.trim()
@@ -210,7 +224,11 @@
         : "Unclassified";
       categories.set(category, (categories.get(category) || 0) + 1);
     }
-    renderBars("categoryBars", [...categories].sort((a, b) => b[1] - a[1]).slice(0, 6));
+    const categoryCounts = [...categories].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    renderBars("categoryBars", categoryCounts);
+    document.getElementById("categoryChartSummary").textContent = categoryCounts.length
+      ? `Most frequent recorded categories: ${categoryCounts.map(([label, count]) => `${label}, ${count}`).join("; ")}.`
+      : "No events recorded yet.";
     const dailyNode = document.getElementById("dailyBars");
     const start = new Date(today);
     start.setHours(0, 0, 0, 0);
@@ -249,6 +267,11 @@
       item.append(track, caption, count);
       dailyNode.append(item);
     }
+    const dailySummary = days.map(day =>
+      `${day.date.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}: ${day.count}`
+    ).join("; ");
+    document.getElementById("dailyChartSummary").textContent =
+      `Daily event counts for the last seven days — ${dailySummary}.`;
     if (!history.length) {
       document.getElementById("chartStatus").textContent =
         "Analyse an event on the demonstrator home page to populate these charts. Browser storage is not encrypted.";
