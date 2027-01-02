@@ -18,6 +18,7 @@ SITE_PAGES = (
     "claude-scam-checker.html",
     "manus-scam-checker.html",
     "chatgpt-scam-shield.html",
+    "support.html",
 )
 
 
@@ -95,6 +96,7 @@ class StaticSiteTests(unittest.TestCase):
                 self.assertEqual(page.main_targets.count("main-content"), 1)
                 self.assertEqual(page.primary_navs, 1)
                 self.assertEqual(page.current_pages, 1)
+                self.assertIn("support.html", page.links)
                 self.assertEqual(len(page.ids), len(set(page.ids)))
                 self.assertIn("assets/site.css", page.stylesheets)
 
@@ -114,6 +116,38 @@ class StaticSiteTests(unittest.TestCase):
             with self.subTest(summary=summary_id):
                 self.assertIn(f'id="{summary_id}"', content)
         self.assertIn('aria-describedby="dailyChartSummary"', content)
+
+    def test_support_page_discloses_estimates_and_project_readiness(self):
+        content = (ROOT / "support.html").read_text(encoding="utf-8")
+        for detail in (
+            "Support AI SAFEGUARD",
+            "£50,000",
+            "Paul McCleave",
+            "experimental cybersecurity demonstrator",
+            "not a production-ready service",
+            "professional development, independent testing and secure infrastructure",
+            "Provisional estimates",
+            "rather than confirmed supplier quotations",
+            "Secure contribution arrangements are being prepared",
+            "Individual supporters",
+            "Business sponsors",
+            "Potential funding partners",
+            "AI scam-detection development</th><td>£15,000",
+            "Cybersecurity platform development</th><td>£10,000",
+            "Independent security testing</th><td>£7,500",
+            "Secure hosting and infrastructure</th><td>£5,000",
+            "Privacy, legal and compliance work</th><td>£4,000",
+            "Accessibility and public testing</th><td>£3,500",
+            "Public education and awareness</th><td>£2,500",
+            "Contingency</th><td>£2,500",
+        ):
+            with self.subTest(detail=detail):
+                self.assertIn(detail, content)
+        self.assertNotIn("<button", content.lower())
+        self.assertNotIn("<form", content.lower())
+        for bank_detail in ("iban", "sort code", "account number"):
+            with self.subTest(bank_detail=bank_detail):
+                self.assertNotIn(bank_detail, content.lower())
 
 
 if __name__ == "__main__":

@@ -74,6 +74,7 @@ Events, the resilience score, and score snapshots are stored in this browser's `
 ## Project files
 
 - [`index.html`](index.html) — project home page.
+- [`support.html`](support.html) — funding appeal and provisional development budget.
 - [`demo.html`](demo.html) — browser demonstrator with local model inference.
 - [`charts.html`](charts.html) and [`map.html`](map.html) — local demo charts and the protected platform country-map view.
 - [`assets/world-countries.geojson`](assets/world-countries.geojson) — simplified Natural Earth public-domain country boundaries for map rendering.
